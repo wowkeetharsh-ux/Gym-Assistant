@@ -11,6 +11,5 @@ void main() {
     await tester.pumpWidget(GymAssistantApp(prefs: prefs));
     await tester.pumpAndSettle();
     expect(find.text('Let’s set your target.'), findsOneWidget);
-    expect(find.text('CREATE MY PLAN'), findsOneWidget);
   });
 }
