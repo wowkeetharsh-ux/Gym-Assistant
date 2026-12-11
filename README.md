@@ -1,17 +1,31 @@
 # Gym Assistant
 
-Offline-first Android workout coach built with Flutter.
+An original, offline-first Flutter workout coach for Android.
 
-- Goal-based plans: Abs / six-pack, chest, muscle gain, fat loss and fitness.
-- Hindi and English guidance, exercise library, 30-second preparation countdown, sets and rest timer.
-- Local settings and workout data; no cloud database, AI API or Render dependency.
-- Native Android morning alarm integration.
+## Included in this starter build
 
-## Download the Android app
+- First-run setup for goal (six-pack/abs, chest, muscle gain, fat loss, general fitness), training level, equipment, weekly days and kg/lb.
+- Exercise library with search, muscle-group filters and form tips.
+- Guided workout flow with a 30-second preparation countdown, three-set structure and 30-second rest intervals.
+- Spoken exercise prompts through Android text-to-speech, with Hindi and English voice selection.
+- Local preference storage with SharedPreferences. No cloud database, AI API or Render backend.
 
-After a successful build, download `app-release.apk` from:
-https://github.com/wowkeetharsh-ux/Gym-Assistant/releases/latest
+## Build and download
 
-GitHub Actions analyzes and tests the Flutter source, builds a release APK, and publishes it as a GitHub Release asset. The source project bundle is expanded by the workflow during the build.
+Every push to `main` runs the GitHub Actions Android build. When the build succeeds, the release APK is published under **Releases** and as a workflow artifact.
 
-The source includes ElevenLabs audio slots; actual MP3 recordings must be supplied before a custom-recorded voice build can be produced.
+- [Download latest APK](https://github.com/wowkeetharsh-ux/Gym-Assistant/releases/latest)
+- [Build history](https://github.com/wowkeetharsh-ux/Gym-Assistant/actions)
+- [Source code](https://github.com/wowkeetharsh-ux/Gym-Assistant)
+
+## Next integrations
+
+The starter UI reserves room for custom ElevenLabs audio and a scheduled morning greeting. Those features are not active in this first source build yet; user-supplied MP3 recordings and native alarm integration need to be added before claiming them as functional.
+
+## Local build
+
+```bash
+flutter pub get
+flutter test
+flutter build apk --release
+```
