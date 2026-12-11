@@ -28,7 +28,9 @@ jobs:
           cache: true
 
       - name: Generate Android project
-        run: flutter create --platforms=android --org com.gymassistant --project-name gym_assistant .
+        run: |
+          flutter create --platforms=android --org com.gymassistant --project-name gym_assistant .
+          sed -i 's/android:label="gym_assistant"/android:label="Gym Assistant"/' android/app/src/main/AndroidManifest.xml
 
       - name: Get packages
         run: flutter pub get
