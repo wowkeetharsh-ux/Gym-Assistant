@@ -38,7 +38,7 @@ jobs:
 
           encoded = "".join(p.read_text(encoding="ascii").strip() for p in chunk_files)
           archive = base64.b64decode(encoded, validate=True)
-          if len(archive) < 18 or archive[:2] != b"\\x1f\\x8b":
+          if len(archive) < 18 or archive[:2] != b"\x1f\x8b":
               raise SystemExit("Reassembled source is not a valid gzip stream")
 
           flags = archive[3]
@@ -47,9 +47,9 @@ jobs:
               extra_len = struct.unpack_from("<H", archive, offset)[0]
               offset += 2 + extra_len
           if flags & 8:  # FNAME
-              offset = archive.index(b"\\0", offset) + 1
+              offset = archive.index(b"\0", offset) + 1
           if flags & 16:  # FCOMMENT
-              offset = archive.index(b"\\0", offset) + 1
+              offset = archive.index(b"\0", offset) + 1
           if flags & 2:  # FHCRC
               offset += 2
 
