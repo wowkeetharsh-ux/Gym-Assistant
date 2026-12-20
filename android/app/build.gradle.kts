@@ -17,6 +17,8 @@ android {
 
     buildTypes {
         release {
+            // CI/test signing so the generated APK can be installed on Android devices.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = false
             isShrinkResources = false
             proguardFiles(
