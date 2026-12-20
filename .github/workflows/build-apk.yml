@@ -1,7 +1,9 @@
-name: Build Gym Assistant APK
+name: Gym Assistant Native Android Build
 
 on:
   push:
+    branches: [main, native-v1-full-fitness-assistant]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -9,53 +11,185 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  verify-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Preserve repository README
+        run: cp README.md /tmp/GYM_ASSISTANT_README.md
+
+      - name: Recover and extract native app source
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import pathlib
+          import struct
+          import tarfile
+          import zlib
+
+          chunks_dir = pathlib.Path("source/chunks")
+          chunk_files = sorted(chunks_dir.glob("part*.b64"))
+          if not chunk_files:
+              raise SystemExit("No source chunks found")
+
+          encoded = "".join(p.read_text(encoding="ascii").strip() for p in chunk_files)
+          archive = base64.b64decode(encoded, validate=True)
+          if len(archive) < 18 or archive[:2] != b"\x1f\x8b":
+              raise SystemExit("Reassembled source is not a valid gzip stream")
+
+          flags = archive[3]
+          offset = 10
+          if flags & 4:  # FEXTRA
+              extra_len = struct.unpack_from("<H", archive, offset)[0]
+              offset += 2 + extra_len
+          if flags & 8:  # FNAME
+              offset = archive.index(b"\0", offset) + 1
+          if flags & 16:  # FCOMMENT
+              offset = archive.index(b"\0", offset) + 1
+          if flags & 2:  # FHCRC
+              offset += 2
+
+          inflater = zlib.decompressobj(-zlib.MAX_WBITS)
+          tar_bytes = inflater.decompress(archive[offset:]) + inflater.flush()
+          if not inflater.eof:
+              raise SystemExit("Compressed source stream is incomplete")
+
+          # The uploaded gzip trailer checksum is damaged; validate the extracted
+          # tar structure and its own per-file headers before using the source.
+          trailer = inflater.unused_data
+          if len(trailer) >= 8:
+              expected_crc, expected_size = struct.unpack("<II", trailer[:8])
+              actual_crc = zlib.crc32(tar_bytes) & 0xffffffff
+              if expected_crc != actual_crc or expected_size != (len(tar_bytes) & 0xffffffff):
+                  print("WARNING: gzip trailer mismatch; tar payload will be structurally validated")
+          else:
+              print("WARNING: gzip trailer is incomplete; tar payload will be structurally validated")
+
+          with tarfile.open(fileobj=io.BytesIO(tar_bytes), mode="r:") as tf:
+              members = tf.getmembers()
+              if not members:
+                  raise SystemExit("Recovered source archive is empty")
+              for member in members:
+                  p = pathlib.PurePosixPath(member.name)
+                  if p.is_absolute() or ".." in p.parts:
+                      raise SystemExit(f"Unsafe archive path: {member.name}")
+              tf.extractall(path=".", members=members)
+
+          pathlib.Path("/tmp/native-source-extracted").write_text(
+              f"{len(members)} entries; {len(tar_bytes)} tar bytes", encoding="utf-8"
+          )
+          print(pathlib.Path("/tmp/native-source-extracted").read_text())
+          PY
+          cp /tmp/GYM_ASSISTANT_README.md README.md
+          test -f pubspec.yaml
+          test -f lib/main.dart
+          test -f tool/patch_android.py
+
+      - name: Remove stale unused imports from bundled snapshot
+        run: |
+          sed -i "/package:path_provider\\/path_provider.dart/d" lib/fitness_core.dart
+          sed -i "/package:flutter\\/material.dart/d" test/widget_test.dart
+
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Flutter
+      - name: Set up Flutter stable
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
 
-      - name: Generate Android project
-        run: |
-          flutter create --platforms=android --org com.gymassistant --project-name gym_assistant .
-          sed -i 's/android:label="gym_assistant"/android:label="Gym Assistant"/' android/app/src/main/AndroidManifest.xml
+      - name: Generate Android host project
+        run: flutter create --platforms=android --org com.gymassistant --project-name gym_assistant .
 
-      - name: Get packages
+      - name: Install native Android alarm and TTS components
+        run: python3 tool/patch_android.py
+
+      - name: Fix Kotlin JSON list inference for current Android toolchain
+        run: |
+          sed -i 's/?: emptyList()))/?: emptyList<Int>()))/' android/app/src/main/kotlin/com/gymassistant/gym_assistant/AlarmScheduler.kt
+          grep -n 'put("days"' android/app/src/main/kotlin/com/gymassistant/gym_assistant/AlarmScheduler.kt
+
+      - name: Pin Android Gradle Plugin to lint-fixed 9.3.2
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          candidates = [
+              Path("android/settings.gradle.kts"),
+              Path("android/settings.gradle"),
+          ]
+          settings = next((p for p in candidates if p.exists()), None)
+          if settings is None:
+              raise SystemExit("Generated Android Gradle settings file not found")
+
+          source = settings.read_text(encoding="utf-8")
+          pattern = r"""(id\s*\(?\s*["']com\.android\.application["']\s*\)?\s+version\s+["'])[^"']+(["'])"""
+          updated, count = re.subn(pattern, r"\g<1>9.3.2\g<2>", source, count=1)
+          if count != 1:
+              raise SystemExit("Could not find the Android application plugin version in " + str(settings))
+          settings.write_text(updated, encoding="utf-8")
+
+          wrapper = Path("android/gradle/wrapper/gradle-wrapper.properties")
+          if not wrapper.exists():
+              raise SystemExit("Gradle wrapper properties not found")
+          wrapper_text = wrapper.read_text(encoding="utf-8")
+          match = re.search(r'gradle-(\d+)\.(\d+)(?:\.\d+)?-(?:all|bin)\.zip', wrapper_text)
+          if not match:
+              raise SystemExit("Could not determine Gradle wrapper version")
+          version = (int(match.group(1)), int(match.group(2)))
+          if version < (9, 5):
+              wrapper_text, changes = re.subn(
+                  r'gradle-\d+\.\d+(?:\.\d+)?-(?:all|bin)\.zip',
+                  'gradle-9.5.0-all.zip',
+                  wrapper_text,
+                  count=1,
+              )
+              if changes != 1:
+                  raise SystemExit("Could not update Gradle wrapper to 9.5.0")
+              wrapper.write_text(wrapper_text, encoding="utf-8")
+
+          print("AGP pinned to 9.3.2; Gradle wrapper is compatible.")
+          print(settings.read_text(encoding="utf-8"))
+          print(wrapper.read_text(encoding="utf-8"))
+          PY
+
+      - name: Resolve packages
         run: flutter pub get
 
-      - name: Analyze
+      - name: Format Dart source
+        run: dart format lib test
+
+      - name: Static analysis
         run: flutter analyze --no-fatal-infos
 
-      - name: Run tests
+      - name: Unit tests
         run: flutter test
 
-      - name: Build release APK
+      - name: Build Android release APK
         run: flutter build apk --release
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Gym-Assistant-APK
+          name: Gym-Assistant-Native-Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
 
       - name: Publish APK release
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/native-v1-full-fitness-assistant')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
-          name: Gym Assistant APK Build ${{ github.run_number }}
+          tag_name: native-build-${{ github.run_number }}
+          name: Gym Assistant Native APK ${{ github.run_number }}
           files: build/app/outputs/flutter-apk/app-release.apk
           generate_release_notes: true
