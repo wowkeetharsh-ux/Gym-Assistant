@@ -1,0 +1,23 @@
+GYM ASSISTANT v15.29 QA REPORT
+
+STATIC CHECKS COMPLETED
+- Extracted the final inline JavaScript from index.html and passed `node --check`.
+- Confirmed exactly one implementation for each photo staging/save/cancel, water save/reset and Progress rendering function.
+- Confirmed Progress UI actions are wired for Add / Change Photo, Save Photo, Edit Details, Replace Image, Delete, Save/Cancel record edits, Save Water, Reset Water, profile stats Save/Cancel, Export and Manage Meals.
+- Confirmed all editable records remain device-local and Delete actions use a confirmation prompt.
+- Confirmed Before / After photo slots and Before / After weight and measurement summaries are present.
+- Confirmed Food Library contains 45 records and all 45 image paths resolve to existing local files.
+- Confirmed Exercise Library JSON contains 76 exercise records.
+- Confirmed 25 bundled MP4 videos are present.
+- Confirmed Male and Female hero/theme assets remain in the project.
+- ZIP archive integrity was checked after packaging with `unzip -t`.
+
+NOT PERFORMED IN THIS ENVIRONMENT
+- Live browser interaction validation of the updated v15.29 Progress UI.
+- AppMint import, APK build, Android WebView runtime validation, Xiaomi Pad 6 testing, camera/photo picker testing, and on-device localStorage quota/persistence testing.
+
+USER DATA / SAFETY NOTES
+- Progress records and photo data are stored locally in the app WebView on the device. Clearing app storage or uninstalling can remove local records.
+- Progress photos are resized to a maximum 1200 px longest edge and JPEG-compressed before preview/save.
+- The app allows up to 10 saved Progress photos; local storage quota may still prevent saving large images. If storage is full, delete older photos and retry.
+- Weight, BMI, workout-calorie and progress metrics are estimates/records, not medical measurements or diagnoses.

@@ -1,0 +1,34 @@
+GYM ASSISTANT v15.17 - QA REPORT
+
+PACKAGE
+- Type: AppMint Web / HTML project
+- Entry: index.html at ZIP root
+- Base: v15.16
+
+STATIC CHECKS
+- The executable inline JavaScript block passed node --check.
+- Embedded exercise library JSON parsed: 57 records.
+- Exercise preview posters: 57.
+- MP4 files physically bundled: 1 (Inverted Row demo).
+- No backend or exercise metadata API added.
+
+WORKOUT GENERATOR TESTS
+- Full Body Beginner / Gym: 5 exercises.
+- Chest + Abs + Arms Beginner / Gym: 5 exercises.
+- Shoulder-only Beginner / Gym: 5 exercises (support movements used when necessary).
+- Back-only Beginner / Home: 5 exercises.
+- New routine with a future v15.16 routineStartDate: future date is clamped/migrated to today.
+- Fresh routine when today is not in selected weekdays: first strength session is offered as today's kickoff with a separately rotated exercise selection.
+- Exact calendar test: Tuesday's generated slot was Active Recovery, but a routine starting Tuesday showed the first Full Body strength session that day with five exercises.
+- Fresh routine when today's selected slot is recovery: first strength session is offered as today's kickoff with a separately rotated exercise selection.
+- Kickoff uses a separately rotated list to reduce repeating the same exact exercise list on the next selected weekday.
+- Teen Full Body: 5 Beginner-level exercises in the test profile; age-level cap preserved.
+- A matrix of 384 combinations (age, level, Home/Gym and focus area) was evaluated. 368 profiles produced 4-5 strength exercises. 16 under-18 / 65+ Chest-only combinations produced 2 exercises because the 57-item library lacks enough level-eligible chest/support movements; the plan note discloses the shortage rather than inserting unrelated or unsuitable exercises.
+- Recovery candidate list: 4 movements where available; it is hidden on strength and rest days and shown only on recovery days.
+- Workout count label distinguishes strength exercises, recovery movements and rest days; singular grammar is fixed.
+
+LIMITATIONS / DEVICE TESTS
+- A full AppMint WebView end-to-end interaction test still needs to be completed on the user's tablet after import.
+- Confirm localStorage migration, first-session launch today, weekly schedule rows, Start Workout, recovery day, rest day, 4-5 count, sets/reps/rest progression and video playback.
+- The library remains 57 entries, not 300-400.
+- Only Inverted Row MP4 is bundled; remaining exercise videos use the version-pinned jsDelivr CDN and may be cached one at a time when supported by the WebView and network.

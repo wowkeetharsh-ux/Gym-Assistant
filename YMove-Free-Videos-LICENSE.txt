@@ -1,0 +1,14 @@
+YMove free exercise video clips included in this Gym Assistant package
+
+Source: YMove free exercise videos
+https://ymove.app/free-exercise-videos
+Repository license/terms reference:
+https://github.com/ymove-app/exercise-api/tree/main/free-videos
+
+The source repository README states these 25 HD MP4 videos are free for commercial use and no sign-up is required. Attribution is appreciated but not required. The videos may not be resold or redistributed as a standalone product or library.
+
+This package embeds 24 supplied clips as part of the Gym Assistant exercise experience. One catalog clip, Cable Lateral Raise, was not present in the files supplied in this conversation and is not included.
+
+Included clips are placed in the app's exercise experience, not offered as a standalone video library. Do not extract and resell or redistribute them separately.
+
+Video attribution: Video by YMove — https://ymove.app/free-exercise-videos

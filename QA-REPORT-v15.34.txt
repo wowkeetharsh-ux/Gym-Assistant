@@ -1,0 +1,37 @@
+Gym Assistant v15.34 — Static QA Report
+
+Project target: AppMint Web / HTML import (no Native Android AlarmManager or GitHub workflow added).
+
+Workout player changes verified:
+- Approved reference-style workout session markup present.
+- Custom video controls and all required action IDs present.
+- Male blue theme and Female pink theme selectors present.
+- Female muscle illustrations point to the female-muscles asset directory.
+- Rep-based and timed exercise modes both implemented.
+- Demo clip duration is not used as the exercise work target.
+- 7 timed-session rules and 3 per-side repetition rules are mapped by exercise slug.
+- User-selected custom-plan sets/reps/rest continue to override automatic defaults.
+
+Exercise prescription audit:
+- 76 exercise records inspected.
+- 7 timed movements (including the carry and selected mobility/recovery/release movements).
+- 3 dynamic per-side movements use per-side rep targets.
+- Remaining strength exercises use rep-based sets with elapsed set timing.
+- Tested 5 profile combinations: beginner / intermediate / advanced and younger / older age bands.
+- All 380 prescription results returned valid mode, sets, reps or duration, and rest ranges.
+- No exercise prescription returned invalid values in the automated audit.
+
+Source integrity:
+- Inline JavaScript checked with Node.js --check.
+- Food Library JSON, Exercise Library JSON and embedded JSON script blocks parsed.
+- HTML IDs checked for duplicates; no duplicate IDs.
+- CSS parsed with tinycss2; no syntax error tokens.
+- Local exercise, food, muscle and alarm asset paths checked.
+- Existing app datasets and local video files retained from v15.33.
+
+Limitations:
+- A full interactive Chromium/AppMint WebView runtime test could not be completed in this environment.
+- AppMint import, video streaming/playback, and final Xiaomi Pad 6 layout/timer behavior still require device testing.
+- Exercise prescriptions are general starting targets; they do not replace supervision or clinical exercise advice for users with health conditions.
+- Rep-based set confirmation uses a single “Set Complete” action after the displayed target reps; no unsupported automatic rep counting is claimed.
+- Timed movements use countdown completion; rep-based movements use a set stopwatch and rest countdown.

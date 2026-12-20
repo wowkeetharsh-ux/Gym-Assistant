@@ -1,0 +1,11 @@
+Gym Assistant v15.26 QA – Food Library Images
+
+Food Library records: 45
+Unique bundled image files: 45
+Blank image paths: 0
+Broken image paths: 0
+Duplicate image files: 0
+All referenced images are local JPEG files and resolve inside the ZIP.
+HTML inline JavaScript syntax: passed. ZIP CRC test: passed.
+Food IDs, nutrition values, allergies and diet-preference logic retained.
+AppMint import and on-device visual/playback test remain to be performed.

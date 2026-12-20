@@ -1,0 +1,16 @@
+GYM ASSISTANT v15.30 — PROGRESS PHOTO CAMERA / GALLERY SOURCE PICKER
+
+Progress Photos
+- Add Before Photo and Add After Photo now open an in-app Choose Photo Source sheet.
+- Take Photo opens the device camera using an image file input with capture="environment" (rear-camera hint where supported by the Android WebView).
+- Choose from Gallery opens the device image picker using a separate image file input without a capture hint.
+- The same Camera / Gallery chooser is used when changing an existing Before or After image.
+- Edit Details > Replace Image also opens the same source chooser and preserves the existing photo role.
+- The chosen image still opens the existing Preview / Date / Photo Type / Note step before it is saved.
+- Save Photo and Cancel remain available; Delete still requires confirmation.
+- Photo compression, local device storage and 10-photo limit are retained.
+
+Themes / Compatibility
+- Camera / Gallery chooser inherits Male Blue and Female Pink Progress themes.
+- No external API, cloud upload or backend was added.
+- Existing workout, diet, food library, weekly planner, progress records and bundled exercise videos are retained.

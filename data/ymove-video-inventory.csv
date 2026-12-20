@@ -1,0 +1,25 @@
+exercise,demo_model,workout_location,equipment,file,status
+Cable Woodchop (High to Low),Female,Gym only,cable,assets/exercise-library/videos/female/cable-woodchop-high-to-low.mp4,New exercise record
+Kettlebell Swing,Male,Home + Gym,kettlebell,assets/exercise-library/videos/male/kettlebell-swing.mp4,New exercise record
+Dumbbell Goblet Squat,Male,Home + Gym,dumbbell,assets/exercise-library/videos/male/dumbbell-goblet-squat.mp4,New exercise record
+Seated Machine Chest Press,Male,Gym only,machine,assets/exercise-library/videos/male/seated-machine-chest-press.mp4,New exercise record
+Cable Tricep Pushdown,Female,Gym only,cable,assets/exercise-library/videos/female/cable-tricep-pushdown.mp4,New exercise record
+Kettlebell Push Press,Male,Home + Gym,kettlebell,assets/exercise-library/videos/male/kettlebell-push-press.mp4,New exercise record
+Glute Kickback Machine,Female,Gym only,machine,assets/exercise-library/videos/female/glute-kickback-machine.mp4,New exercise record
+Seated Cable Row (Close V-Bar),Female,Gym only,cable,assets/exercise-library/videos/female/seated-cable-row.mp4,Matched to existing record
+Lying Cable Leg Curl,Female,Gym only,"cable, bench",assets/exercise-library/videos/female/lying-cable-leg-curl.mp4,New exercise record
+Dumbbell Lateral Raise,Male,Home + Gym,dumbbell,assets/exercise-library/videos/male/dumbbell-lateral-raise.mp4,Matched to existing record
+Overhead Cable Rope Extension,Female,Gym only,cable,assets/exercise-library/videos/female/overhead-cable-rope-extension.mp4,New exercise record
+Goblet Squat with Kettlebell,Male,Home + Gym,kettlebell,assets/exercise-library/videos/male/goblet-squat-with-kettlebell.mp4,New exercise record
+Lat Pulldown,Female,Gym only,cable,assets/exercise-library/videos/female/lat-pull-down.mp4,Matched to existing record
+Leg Extension,Male,Gym only,machine,assets/exercise-library/videos/male/leg-extension.mp4,New exercise record
+Hammer Curls,Male,Home + Gym,dumbbell,assets/exercise-library/videos/male/hammer-curls.mp4,New exercise record
+Barbell Deadlift,Male,Gym only,barbell,assets/exercise-library/videos/male/barbell-deadlift.mp4,New exercise record
+Leg Press,Male,Gym only,machine,assets/exercise-library/videos/male/leg-press.mp4,Matched to existing record
+Single Arm Dumbbell Row - Legs Apart,Male,Home + Gym,dumbbell,assets/exercise-library/videos/male/single-arm-dumbbell-row-legs-apart.mp4,New exercise record
+Cable Rope Face Pull,Female,Gym only,cable,assets/exercise-library/videos/female/cable-rope-face-pull.mp4,New exercise record
+Barbell Bench Press,Male,Gym only,"barbell, bench",assets/exercise-library/videos/male/barbell-bench-press.mp4,New exercise record
+Cable Crossover (Mid),Female,Gym only,cable,assets/exercise-library/videos/female/cable-crossover-mid.mp4,New exercise record
+Kettlebell Romanian Deadlift,Male,Home + Gym,kettlebell,assets/exercise-library/videos/male/kettlebell-romanian-deadlift.mp4,New exercise record
+Cable Bicep Curl (Rope),Male,Gym only,cable,assets/exercise-library/videos/male/cable-bicep-curl-rope.mp4,New exercise record
+Barbell Back Squat,Male,Gym only,barbell,assets/exercise-library/videos/male/barbell-back-squat.mp4,Matched to existing record

@@ -1,0 +1,16 @@
+GYM ASSISTANT v15.18 — 24 LOCAL EXERCISE DEMONSTRATIONS
+
+- Added 24 user-supplied YMove 720p portrait MP4 clips as local assets.
+- 15 clips show male demonstrators; 9 show female demonstrators. Each exercise card labels the demonstrator model.
+- Matched 5 clips to existing exercise records (Dumbbell Lateral Raise, Seated Cable Row close V-bar variant, Lat Pulldown, Leg Press, Barbell Back Squat) instead of duplicating those records.
+- Added 19 new exercise records with names, target muscles, equipment, descriptions, cues, model-gender metadata and Home/Gym availability.
+- Added 8 dumbbell/kettlebell movements to Home + Gym; 16 cable, machine and barbell movements to Gym-only according to the app's Home/Gym selection.
+- Every supplied video is bundled locally; its demo no longer relies on the CDN or an API.
+- Cards show description, equipment, Home/Gym availability, model-gender label and YMove source.
+- Session instructions include the exercise description and technique cues.
+- Added video inventory CSV and YMove terms note.
+- Total unique exercise records: 76 (57 previous + 19 new).
+- Cable Lateral Raise is not included because that 25th catalog video was not supplied.
+
+Existing v15.17 onboarding, weekly planner, start-today behavior, routines, male/female themes and offline-save functionality are retained.
+- Workout selection prefers the user's selected profile gender's demonstration model when otherwise suitable; exercises remain available when only the other model's demo exists, because the movement itself is not gender-exclusive.

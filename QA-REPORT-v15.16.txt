@@ -1,0 +1,30 @@
+GYM ASSISTANT v15.16 - QA REPORT
+
+Package type: AppMint Web / HTML project (not an APK)
+Entry point: index.html at ZIP root
+
+STATIC CHECKS
+- Both embedded JavaScript blocks passed `node --check`.
+- Embedded exercise library JSON parsed successfully: 57 records.
+- Exercise preview posters found: 57.
+- MP4 files physically bundled in the project: 1 (Inverted Row demo).
+- No exercise metadata API or backend was added.
+
+WORKOUT PLANNER LOGIC CHECKS
+- Two-day full-body schedule.
+- Three-day Full Body A/B/C schedule.
+- Four-day adult Upper/Lower schedule.
+- Single-region focus schedule with recovery slots at 4-7 selected days.
+- Six-day beginner schedule with recovery days.
+- Seven-day adult schedule with distributed recovery.
+- Under-18 and 65+ conservative schedules.
+- Consecutive full-body/focus days are converted to recovery where needed.
+- Exercise-specific sets/reps/rest prescription values were checked for teen, adult beginner and 65+ profiles.
+- Guided session now keeps the prescribed sets/reps/rest when advancing to the next exercise.
+
+LIMITATIONS TO CHECK IN APPMINT / ON DEVICE
+- Browser/WebView end-to-end interaction was not fully automated; manually test onboarding, Home, routine dashboard, exercise detail, video playback, set progression and offline save after importing.
+- The 57 exercise metadata/posters are local, but all 57 demo MP4 files are NOT bundled. One Inverted Row MP4 is local; the remaining demos use the version-pinned jsDelivr CDN and can be saved one at a time to IndexedDB when the WebView and network permit.
+- Height and weight remain profile/BMI context; they do not automatically select exercise movements. Exact equipment inventory, injury/medical screening, and a full cardio catalogue are not included.
+- Age under 20 gets an informational BMI note explaining age/sex-specific growth-chart interpretation; it is not a diagnosis.
+- v15.15 saved profiles remain compatible. Because the previous age selector stored 25 for the old 25+ bucket, existing users should open Change Preferences once and confirm their actual age.

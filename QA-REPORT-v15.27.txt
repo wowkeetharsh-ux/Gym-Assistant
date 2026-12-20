@@ -1,0 +1,27 @@
+Gym Assistant v15.27 QA Report
+
+Static checks:
+- Embedded diet catalogue contains 45 food records.
+- All 45 embedded food records have non-empty image paths that exist in the project.
+- Existing bundled HD diet food image assets are retained (72 image assets in assets/diet/foods).
+- New Diet Plan Overview uses packaged male and female hero assets.
+- Male and female themes render with the same layout and blue/pink color variants.
+
+Browser smoke and interaction checks (Chromium, in-memory HTML harness):
+- Male and female dashboards rendered without JavaScript/page errors.
+- Six meal cards rendered for both themes.
+- Day navigation and 7-day Weekly view worked.
+- Meal completion toggle and water +250 ml update worked.
+- Duplicate plan and My Plans showed saved plans.
+- Seven Meal Templates rendered.
+- Calorie Calculator screen rendered.
+- Custom Meal creation opened Food Library; adding a food updated the custom meal ingredient list.
+- Food Library rendered all 45 cards with zero placeholder cards.
+
+Project integrity:
+- 273 project files retained, including 25 local MP4 exercise videos.
+- Inline JavaScript passed `node --check`.
+- ZIP archive integrity checked after packaging.
+
+Not performed in this environment:
+- Import into AppMint, APK build, real Android WebView validation, or on-device persistence/playback testing.

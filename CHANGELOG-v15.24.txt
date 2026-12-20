@@ -1,0 +1,36 @@
+GYM ASSISTANT v15.24 — SMART DIET SYSTEM (OFFLINE-FIRST)
+
+Base: v15.23. All existing Workout, 76 Exercise Library, 25 bundled MP4 files, Custom Workout, Weekly Plan Builder, onboarding, Male Blue UI and Female Pink UI are retained.
+
+DIET SCREENS
+- Added Diet & Nutrition entry points to the existing Home Quick Access / Diet Plan controls.
+- Added the approved 12-screen Diet flow: Diet Intro; profile setup; goal and food preferences; My Diet Dashboard; Meal Details; Food Library; Replace Meal; Weekly Diet Plan; Grocery List; Nutrition Progress; Diet Preferences.
+- Male Diet accent is blue/cyan; Female Diet accent is pink/magenta. Both have the same layout and functionality.
+- Food photos shown in the Diet Intro, selected Food Library records and meal cards are exact crops from the user-approved Diet UI collage. They were upscaled for display without introducing replacement photos. Where the collage did not provide a matching photo, the Food Library uses a category placeholder instead of showing an unrelated food image.
+
+SMART AUTOMATIC DIET
+- Prefills age, height, current weight and gender from the saved Gym Assistant profile; the user can review/edit Diet-specific information.
+- Adds Muscle Gain, Fat Loss and Maintain goals; Vegetarian, Eggetarian and Non-Vegetarian preferences; Low / Medium / High budget preference; common allergy entry; activity level; medical/special-condition caution; editable meal times.
+- Generates a rotating 7-day meal plan with six meal slots per day (Breakfast, Mid Snack, Lunch, Pre-Workout, Post-Workout and Dinner).
+- Uses a local calculation engine and local Food Library; no online AI, food, nutrition or exercise API is required.
+- Estimates adult energy requirements locally using a Mifflin-St Jeor BMR estimate and selected activity multiplier, then applies a modest goal adjustment. A food-based portion-balancing step attempts to bring meal-plan calories closer to the estimated target. The generated values remain estimates, not measured requirements.
+- Budget preference favors lower-cost staple substitutions where possible (for example rice instead of quinoa and curd instead of Greek yogurt); no live local price database is used.
+- Supports ingredient gram editing, recalculation, meal completion tracking, food replacement, adding Food Library items to a meal, day regeneration, weekly grocery aggregation/checklist, and a basic completed-meal nutrition report.
+- Common allergy tokens and food preference are applied to generated meals and replacement options. Users must still verify ingredient labels and cross-contamination statements.
+
+FOOD LIBRARY & IMAGES
+- Bundles 45 Indian and International food/ingredient records in data/diet-food-library.json and embeds the same data for offline use.
+- Stores generic rounded nutrient estimates per 100 g edible portion. Prepared foods are recipe estimates and vary by recipe, brand, cooking method, oil, water content and serving size.
+- Includes 12 food-image crops from the approved reference collage. Other foods use category placeholders; no unrelated photo is presented as an exact match.
+- Adds generic Vegetable Cooking Oil as a local Food Library item for budget-aware plan construction.
+
+SAFETY & LIMITATIONS
+- Under-18 users do not receive adult calorie/macro targets or automated weight-loss prescriptions. The app changes a selected under-18 Fat Loss goal to Maintain when generating a plan and shows a caution.
+- If a medical/special condition is selected (e.g. diabetes, kidney condition, pregnancy/breastfeeding or other), the app does not issue personalized calorie/macro targets and directs the user to qualified professional guidance. This is not medical nutrition therapy.
+- Food allergies are matched against a limited built-in common-allergen map; this is not a guarantee against every allergen or cross-contact risk.
+- Nutrient values are generic starter estimates, not laboratory or brand-specific data. Review packaged-food labels and seek dietitian review before public/clinical use.
+- Diet profiles, plans, meal completion, groceries and progress are stored in WebView localStorage on this device. Clearing app/WebView data can erase this information; there is no cloud sync or account backup.
+- No barcode scanner, camera food recognition, backend or third-party API was added.
+
+INSTALL
+Import this ZIP into AppMint as a Web / HTML project. index.html is at the ZIP root. Test Diet Setup, generating a plan, editing a meal quantity, Replace Meal, Food Library search/add, weekly planner, grocery checklist, progress and the Female Pink theme on the target device before publishing.

@@ -1,0 +1,36 @@
+GYM ASSISTANT v15.24 — QA REPORT
+
+STATIC CHECKS
+- Inline JavaScript syntax: passed (all non-JSON script blocks parsed with Node.js --check).
+- ZIP integrity: will be verified after packaging.
+- Diet Food Library JSON: 45 records, IDs unique; embedded JSON matches data/diet-food-library.json.
+- Diet food image assets: 12 local JPEG crops present; each mapped image path exists.
+- Exercise library: 76 records retained.
+- Local exercise demonstration videos: 25 MP4 files retained.
+
+BROWSER INTERACTION CHECKS (Playwright / Chromium)
+- Existing Home -> Diet entry: passed.
+- Diet Intro -> Setup 1 -> Setup 2 -> Generate Plan: passed.
+- Plan creates 6 meal slots per day across 7 days: passed.
+- Meal Details -> Replace Meal -> select replacement: passed.
+- Mark Meal Complete updates consumed nutrition on Dashboard: passed.
+- Food Library search (Paneer) and Add Food to meal: passed.
+- Weekly Diet Plan displays 7 day selectors: passed.
+- Grocery List aggregation and checklist rows: passed.
+- Nutrition Progress chart displays 7 day bars: passed.
+- Diet Preferences screen displays 5 setting rows: passed.
+- Female profile opens Diet with Female pink accent class: passed.
+- Non-vegetarian selection and peanut allergy filter: passed; generated meals contained no peanuts.
+- Under-18 profile: no adult calorie/protein targets are issued; Fat Loss selection is not used as an adult deficit prescription.
+- Medical condition selection: personalized calorie/macronutrient targets are suppressed and warning is shown.
+- Sample adult male and female profiles: portion-balancing logic brought generated daily calories within the tested 15% band of estimated targets. This is a software test, not clinical validation.
+
+LIMITATIONS / DEVICE TEST STILL REQUIRED
+- AppMint import/build and actual Xiaomi Pad 6 WebView testing have not been performed in this environment.
+- Check relative image paths and MP4 playback after AppMint import.
+- Food nutrition values are approximate generic estimates. The 45-food library is a starter catalogue, not a validated clinical database.
+- Common allergy matching cannot guarantee detection of every allergen or cross-contact risk.
+- LocalStorage can be erased when app/WebView data is cleared.
+
+BROWSER TEST ENVIRONMENT NOTE
+The Playwright tests load the HTML with set_content and a file:// base path. Chromium in this sandbox blocks some local file:// asset requests from that document context. This produced image-loading console warnings for relative local assets in the test harness, but no JavaScript page errors. The corresponding files are present in the project archive. Confirm relative-asset loading in AppMint WebView on the target tablet after import.

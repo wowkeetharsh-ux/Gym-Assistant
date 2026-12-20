@@ -1,0 +1,34 @@
+GYM ASSISTANT v15.28 QA REPORT
+
+AUTOMATED BROWSER TESTS (Chromium, local in-memory HTML harness)
+- Male Progress Overview renders.
+- Progress tabs: Overview, Body Stats, Workout, Nutrition and History render.
+- Additional Progress views: Photos, Achievements, Calories Tracker, Goals and Measurements render.
+- Logging a completed workout updates workout count, weekly activity, streak and estimated energy record.
+- Weight entry updates body stats and profile weight.
+- Measurement entry is persisted locally.
+- Edit Goal saves goal, target weight and weekly workout days; Overview refreshes with the saved goal progress.
+- Workout history lists recorded sessions.
+- Female Progress switches to the pink theme while retaining the same structure.
+- Male Diet Setup contains no pregnancy/breastfeeding selector and Male Diet Settings contain no pregnancy-specific prompt.
+- Female Diet Setup shows three reproductive-status choices; pregnancy status disables personalized calorie/macronutrient targets.
+- Male legacy pregnancy note is ignored for Male nutrition calculations.
+- Under-18 profile receives no adult calorie/macronutrient target.
+- Selecting a common medical condition disables automatic targets and diet generation.
+- Existing personalized plan screens and Progress Nutrition totals are hidden while medical review is required.
+- No browser JavaScript/page errors in the executed interaction tests.
+- Correct singular/plural streak label verified in the final UI (`1 Day`, otherwise `N Days`).
+
+STATIC / PACKAGE CHECKS
+- Inline JavaScript passed `node --check`.
+- 45 Diet food records retained; all 45 have image paths that resolve to existing local image files.
+- Exercise library JSON contains 76 exercise records.
+- 25 bundled MP4 files retained.
+- Male and Female Progress hero assets both exist in the package.
+- ZIP archive integrity was checked after packaging with `unzip -t` (all entries passed).
+
+NOT PERFORMED
+- AppMint import, APK build, real Android WebView validation, Xiaomi Pad 6 UI verification, device storage/persistence test, camera/photo capture test or final playback test have not been performed in this environment.
+
+SAFETY NOTE
+- Nutrition targets are estimates, not exact measurements or clinical prescriptions. The app blocks personalized automatic targets for identified risk cases but cannot diagnose a condition or guarantee that a food is suitable for every individual. Users with diagnoses, pregnancy/breastfeeding, prescribed diets or symptoms should use individualized guidance from a qualified clinician or registered dietitian.

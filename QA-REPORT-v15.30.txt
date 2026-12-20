@@ -1,0 +1,20 @@
+GYM ASSISTANT v15.30 QA REPORT
+
+STATIC CHECKS
+- Inline JavaScript blocks passed node --check (the first script block is the bundled JSON data block; executable JavaScript blocks were checked separately).
+- Before/After add actions now call the source chooser rather than immediately opening a file input.
+- Camera input uses accept="image/*" and capture="environment".
+- Gallery input uses accept="image/*" with no capture hint.
+- Add Before, Add After, Change Photo and Edit Details > Replace Image share the same chooser flow.
+- Camera and Gallery selection preserve the selected Before / After / Timeline role and existing edit record ID.
+- The selected image continues through the existing preview, date/type/note, Save Photo and Cancel flow.
+- Existing photo delete confirmation and local compression/storage logic remain present.
+- Female theme styles are added for the source chooser; Male theme uses the existing Blue theme.
+- Old progress-photo-file input reference removed; both new photo input IDs are handled by the delegated change listener.
+
+PACKAGE CHECKS
+- Exercise library, food library, local image assets and MP4 files retained from v15.29.
+- ZIP archive integrity checked after packaging.
+
+NOT PERFORMED
+- Real Android camera launch, Gallery launch, camera permission prompts, AppMint import, APK build and Xiaomi Pad 6 device validation have not been performed in this environment. The capture attribute is a browser/WebView hint; exact camera chooser behavior depends on Android WebView and device implementation.

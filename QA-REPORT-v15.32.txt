@@ -1,0 +1,14 @@
+Gym Assistant v15.32 — QA Report
+
+Completed static checks:
+- Alarm stylesheet is now inside <style id="alarm-center-v15-31"> in the document head.
+- HTML parser reports the expected balanced style tags; no Alarm CSS comment or selector is left as visible body text.
+- All 8 style blocks were parsed with tinycss2; no CSS parse errors were found.
+- All inline JavaScript passed `node --check`.
+- All embedded application/json script blocks parsed successfully.
+- All local src/href/CSS url() references checked by the source scan resolve to files included in the project.
+- ZIP archive integrity was checked after packaging.
+
+Runtime/device limitation:
+- Headless browser navigation was blocked by the execution environment, so no claim of successful browser rendering or AppMint device validation is made.
+- This remains an AppMint Web / HTML build. Alarm scheduling while the app is fully closed is not provided by this CSS fix; native Android scheduling can be added later as a separate phase.

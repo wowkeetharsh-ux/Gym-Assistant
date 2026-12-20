@@ -1,0 +1,9 @@
+Gym Assistant v15.31 — Alarm Center
+
+- Added a functional in-app Alarm Center from Home Quick Access (both home themes).
+- Added alarm list, create/edit, repeat-day selection, purpose, sound selection, uploaded audio, sound preview, snooze, gradual volume, vibration, auto-stop, skip-next, duplicate and delete.
+- Added ringing screen, dismiss/snooze/skip actions, alarm history, assistant voice preview, alarm settings and reminder toggles.
+- Male theme uses blue/cyan; Female theme uses the same layouts with pink/plum accents.
+- Included original 1080x1920 alarm design references in assets/alarm/reference.
+- Alarms/history are stored locally. Browser/WebView foreground scheduling and notifications are supported where available; reliable closed-app Android alarms require native scheduling integration.
+- Added separate 1080x1920 male (blue gym) and female (pink gym) alarm ringing hero images.

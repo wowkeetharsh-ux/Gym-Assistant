@@ -1,0 +1,26 @@
+GYM ASSISTANT v15.23 QA REPORT
+
+Static checks completed
+- JavaScript syntax check passed for both inline script blocks using Node.js --check.
+- HTML parse completed; no duplicate element IDs were found.
+- All literal $('#id') references resolve to an element in the HTML.
+- Confirmed all three weekly-plan screens exist.
+- Confirmed focus-selection and custom-exercise dialogs exist.
+- Confirmed 76 exercise records in data/exercise-library.json and the embedded exercise-library JSON in index.html.
+- Confirmed all source assets and video files were copied from v15.22; the 25 previously bundled MP4 files remain present.
+- Confirmed Male and Female muscle image asset paths used by the planner exist.
+- Confirmed the three Home/Create Plan and weekly planner entry points/listeners remain present.
+- ZIP archive integrity checked after packaging.
+
+Feature-path review
+- Screen 1 choice buttons update the canonical plan-type, workout-place and goal values.
+- New weekly schedules use selected workout weekdays from the saved onboarding profile when available, and use a safe default weekday set otherwise.
+- Screen 2 focus selection and day-specific exercise editing are wired.
+- Screen 3 search, muscle chips, demo filter, exercise toggle, demo preview, per-exercise prescription editing, and custom exercise creation are wired.
+- Custom exercises are stored with their day items and can be resolved by the weekly session launcher without a video URL.
+- Male/Female theme and muscle-art path selection use the page gender attribute.
+
+Not yet verified
+- Automated interactive-browser and AppMint import/device testing could not be completed in this build environment. Import and real-device interaction on the user's Xiaomi Pad 6 remain required.
+- Video previews that use the existing CDN still require network access unless already bundled or saved offline.
+- Custom exercises created by the user have text instructions only unless the user later attaches a demo video.

@@ -1,0 +1,7 @@
+Gym Assistant v15.32 — AppMint Alarm CSS Rendering Fix
+
+- Fixed the v15.31 Alarm Center stylesheet placement. The alarm CSS had been left outside a <style> element and was rendered as raw text in the WebView.
+- Wrapped the complete Alarm Center stylesheet in a dedicated style element inside the document head.
+- Preserved the existing Male Blue and Female Pink Alarm layouts, assets, screens, controls, alarm storage and all other app sections.
+- This release remains an AppMint Web / HTML project. No native Android AlarmManager, background service, GitHub workflow or backend integration has been added.
+- Import index.html from the ZIP root into AppMint.

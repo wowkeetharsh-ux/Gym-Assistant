@@ -1,0 +1,25 @@
+GYM ASSISTANT v15.16 - CHANGELOG
+
+Based on: Gym-Assistant-AppMint-v15.15-57-Exercise-Library-Personalized-Routines.zip
+Package type: AppMint Web / HTML project; index.html is at ZIP root.
+
+CHANGES
+1. Weekly training planner now assigns a different session focus to each selected workout day.
+2. Two/three-day plans rotate Full Body A/B/C. Four/five-day plans use Upper/Lower splits where the chosen focus areas support them. Six/seven-day plans insert recovery days; advanced six-day plans use Push/Pull/Legs A/B. Focus-only profiles get Focus Session labels.
+3. Exercise selection is allocated across the week to avoid repeating the same movement when there are enough suitable library alternatives.
+4. Sets, reps and rest targets now vary by user-selected goal, fitness level, age band and compound/isolation movement type. The values are conservative starter defaults, not medical prescriptions.
+5. Age selection supports 13-80. BMI messaging under age 20 now explains that age- and sex-specific growth-chart interpretation is required.
+6. Routine dashboard shows daily split/recovery labels and includes an Open Today's Plan action. Home shortcuts and Workout navigation now open the schedule/session.
+7. Rest days do not launch strength sessions. Active recovery days offer optional gentle mobility.
+8. Existing male blue and female pink themes, onboarding, 57-exercise library metadata, posters and guided session flow are retained.
+
+IMPORTANT LIMITATIONS
+- The dataset is still 57 exercises, not 300-400.
+- Height and weight are not used to select exercises; they remain profile and BMI context.
+- The app does not collect precise equipment inventory, injuries, disabilities, medications or training history. Check each exercise's equipment and use professional guidance when needed.
+- The exercise collection is not a complete cardio catalogue.
+- No exercise metadata API was added. The static JSON is bundled locally. Existing 57 demo video files are referenced from a pinned jsDelivr CDN; all 57 MP4s are not embedded in this ZIP. Only the Inverted Row demo is bundled as a local MP4.
+- First playback or saving of library videos still requires network access. A saved video is cached locally in IndexedDB where the AppMint WebView supports it.
+
+INSTALL
+Import this ZIP into AppMint as a Web / HTML project. Open index.html from the ZIP root. Test a fresh profile and an existing v15.15 profile before publishing.

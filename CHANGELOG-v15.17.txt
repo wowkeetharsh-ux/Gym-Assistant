@@ -1,0 +1,22 @@
+GYM ASSISTANT v15.17 - CHANGELOG
+
+Based on: Gym-Assistant-AppMint-v15.16-Age-Aware-Weekly-Planner.zip
+Package type: AppMint Web / HTML project; index.html is at the ZIP root.
+
+CHANGES
+1. New routines now use today's local date as routineStartDate. They no longer wait until tomorrow.
+2. Existing v15.16 profiles with a future start date are migrated to today when restored. The generator also clamps a future date as a fallback.
+3. The selected week-start day now only organizes the weekly calendar. A fresh user can start today even when today is not a recurring selected weekday or the generated slot would otherwise be a recovery day. The first scheduled strength session is used as a one-time kickoff with a separately rotated exercise list; the recurring weekday plan remains unchanged.
+4. Strength sessions now target 4-5 relevant movements. Each selected focus area is represented before the remaining slots are filled. Full Body sessions balance lower body, push, pull and core.
+5. When a narrow focus does not have enough eligible entries, the selector expands to anatomically related supporting movements. Adult Beginners aged 18-64 may get clearly labeled Intermediate progression options only when needed to reach four items. Under-18 and 65+ level caps remain conservative.
+6. If the existing 57-item library still does not contain four suitable exercises for a specific profile, the plan note explains the shortage rather than inserting unrelated or unsuitable movements.
+7. Recovery days show up to four gentle recovery movements in a dedicated section. The Optional Mobility & Recovery section is hidden on regular strength days and rest days.
+8. The workout counter now distinguishes strength exercises, recovery movements, and rest days; recovery movements are no longer misreported as the strength workout count.
+9. The onboarding copy clarifies that the week-start choice does not delay the first session.
+10. Existing themes, onboarding fields, local profile storage, exercise metadata, posters and guided session flow are retained.
+
+LIMITATIONS
+- The library remains 57 exercises, not 300-400.
+- This package contains 57 posters but only one bundled MP4 (Inverted Row). Other demos still depend on the pinned jsDelivr CDN for first playback and may be cached individually in IndexedDB.
+- A narrow profile can still have fewer than four suitable exercises for under-18 and 65+ users; the app intentionally does not relax their level limits to pad the list.
+- This planner is a starter guide, not a clinical or coach-prescribed program. Users should check equipment, technique and their own readiness.

@@ -1,0 +1,30 @@
+GYM ASSISTANT v15.29 — FULL PROGRESS EDIT / SAVE / DELETE + BEFORE-AFTER MANAGEMENT
+
+Progress Photos
+- Added a staged photo workflow: choose image, preview it, set date/type/note, then Save Photo or Cancel.
+- Before and After photo slots each support Add / Change Photo, Edit Details, and Delete.
+- Replacing an existing photo preserves its Before / After / Timeline role unless the user changes it in the preview.
+- Photo deletion requires confirmation; image data remains local to the device.
+
+Before / After Body Comparison
+- Added explicit Before and After weight comparison cards.
+- Added explicit Before and After body measurement comparison cards.
+- The oldest saved record is shown as Before and the latest saved record as After; a single record is not falsely duplicated as both.
+- Either comparison record can be edited from the comparison card and from its history list.
+
+Progress Records
+- Weight records: add, edit, save, cancel, delete with confirmation.
+- Body measurements: add, edit, save, cancel, delete with confirmation.
+- Workout sessions: edit name/date/duration/exercise count, save, cancel, delete with confirmation.
+- Goals: save, edit target/days/date/type, cancel, delete with confirmation.
+- Profile height/current weight: edit and save with range validation.
+- Deleting or editing the latest weight record synchronizes the profile weight to the latest remaining dated record.
+
+Water & Meals
+- Added editable Water Intake and Daily Target fields to Progress Overview with Save Water and Reset controls.
+- Added Manage Meals shortcut to open the Diet Plan where meal completion can be changed.
+
+Themes / Compatibility
+- Kept the existing shared Progress layout with Male Blue and Female Pink themes.
+- Retained the existing workout, custom routine, weekly plan, diet, food library, local photos, exercise library and bundled video assets.
+- No external API or backend added.

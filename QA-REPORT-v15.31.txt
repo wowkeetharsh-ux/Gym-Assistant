@@ -1,0 +1,14 @@
+Gym Assistant v15.31 — Alarm Center QA
+
+Automated source checks:
+- Main inline JavaScript passes `node --check`.
+- ZIP archive integrity passes (`ZipFile.testzip() == None`).
+- Alarm screen reference package contains all 10 original 1080x1920 PNG mockup files.
+- Male and female ringing hero assets are each 1080x1920.
+- Alarm page is registered in the post-page router and alarm initialization is wired.
+- Home Set Alarm tile and male/female Quick Access Alarm buttons call the same profile-aware Alarm Center.
+- CSS defines a blue male theme and a pink female theme on the same Alarm UI.
+
+Runtime limitation:
+- This environment blocked headless browser navigation to local files/localhost, so an end-to-end browser/device interaction test could not be completed here.
+- This is an AppMint HTML/WebView project. Reliable ringing when the app is fully closed requires native Android alarm scheduling (AlarmManager/exact-alarm permission or an AppMint native alarm bridge). This build provides in-app scheduling checks, Web Audio ringing, optional Web Notifications, and vibration where the WebView exposes those APIs; background/closed-app behavior must be verified on the target Android build.

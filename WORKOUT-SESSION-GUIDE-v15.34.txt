@@ -1,0 +1,31 @@
+WORKOUT SESSION TIMING GUIDE — v15.34
+
+1) Resistance exercises (compound and isolation)
+- Rep-based: show the target reps per set, total sets, an elapsed set stopwatch, and rest countdown after each completed set.
+- Do not show an arbitrary 30-second exercise countdown for a squat, press, curl, row, or other normal rep-based lift.
+- Default targets use the profile's goal, experience level and age band as starting settings. The user-selected custom-plan values take priority.
+
+2) Timed mobility / recovery / release / carry
+- Deep Squat Pry: 2 x 30 seconds; 20-second rest.
+- Kneeling Hip Capsule Mobilization: 2 x 30 seconds per side; 20-second rest between sets.
+- IT Band Foam Rolling: 1 x 30 seconds per side; 15-second rest.
+- Neck Release: 1 x 20 seconds per side; 15-second rest. Gentle pressure only.
+- Palm Release: 1 x 30 seconds per hand; 10-second rest.
+- Plantar Fascia Release: 1 x 30 seconds per foot; 10-second rest.
+- Plate Pinch Carry: 2 x 20 seconds; 60-second rest.
+
+3) Dynamic mobility (rep based, per side)
+- Lateral Lunge with Reach: 2 x 6 reps per side; 30-second rest.
+- Cradle Walk: 2 x 8 steps per side; 30-second rest.
+- Fire Hydrant Circles: 2 x 8 circles per side; 30-second rest.
+
+The player asks the user to switch sides for unilateral timed movements. The listed timing is a gentle default demo target, not a universal prescription; use comfortable range and stop if discomfort increases.
+
+4) Demo video
+- The clip's native duration is displayed only as playback time.
+- The actual exercise target is shown independently in the timer / reps panel.
+
+4) Set completion control
+- For rep-based exercise sets, the user performs the shown target reps and taps “Set Complete” once. The app records the set as complete and starts the configured rest period.
+- The app does not claim automatic rep counting; no camera or motion sensor is used to count reps.
+- Timed exercises complete automatically at the end of the target interval; the Set Complete control is disabled in timed mode.

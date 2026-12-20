@@ -1,0 +1,46 @@
+food_id,food_name,image_path,width,height,bytes
+oats,"Rolled Oats",assets/diet/foods/oats-hd.jpg,800,520,250688
+milk,"Toned Milk",assets/diet/foods/milk-hd.jpg,800,520,71832
+banana,"Banana",assets/diet/foods/banana-hd.jpg,800,520,113903
+egg,"Boiled Egg",assets/diet/foods/egg-hd.jpg,800,520,105710
+paneer,"Paneer",assets/diet/foods/paneer-hd.jpg,800,520,154870
+chicken,"Chicken Breast, Cooked",assets/diet/foods/chicken-hd.jpg,800,520,176798
+whiteRice,"White Rice, Cooked",assets/diet/foods/whiteRice-hd.jpg,800,520,173646
+brownRice,"Brown Rice, Cooked",assets/diet/foods/brownRice-hd.jpg,800,520,218831
+roti,"Whole Wheat Roti",assets/diet/foods/roti-hd.jpg,800,520,228899
+dal,"Moong Dal, Cooked",assets/diet/foods/dal-hd.jpg,800,520,166488
+curd,"Plain Curd",assets/diet/foods/curd-hd.jpg,800,290,74641
+poha,"Poha, Prepared",assets/diet/foods/poha-hd.jpg,800,520,207345
+idli,"Idli",assets/diet/foods/idli-hd.jpg,800,520,158428
+sambar,"Sambar",assets/diet/foods/sambar-hd.jpg,800,520,87837
+soyDry,"Soya Chunks, Dry",assets/diet/foods/soyDry-hd.jpg,800,520,199923
+chickpeas,"Chickpeas, Cooked",assets/diet/foods/chickpeas-hd.jpg,800,520,198818
+rajma,"Kidney Beans, Cooked",assets/diet/foods/rajma-hd.jpg,800,520,198781
+peanuts,"Peanuts",assets/diet/foods/peanuts-hd.jpg,800,520,191579
+almonds,"Almonds",assets/diet/foods/almonds-hd.jpg,800,520,219521
+apple,"Apple",assets/diet/foods/apple-hd.jpg,800,520,161791
+papaya,"Papaya",assets/diet/foods/papaya-hd.jpg,800,520,218397
+spinach,"Spinach, Cooked",assets/diet/foods/spinach-hd.jpg,800,520,226308
+mixedVeg,"Mixed Vegetables, Cooked",assets/diet/foods/mixedVeg-hd.jpg,800,520,233684
+sweetPotato,"Sweet Potato, Cooked",assets/diet/foods/sweetPotato-hd.jpg,800,520,242165
+tofu,"Firm Tofu",assets/diet/foods/tofu-hd.jpg,800,520,213074
+greekYogurt,"Greek Yogurt, Plain",assets/diet/foods/greekYogurt-hd.jpg,800,520,103433
+quinoa,"Quinoa, Cooked",assets/diet/foods/quinoa-hd.jpg,800,520,241055
+avocado,"Avocado",assets/diet/foods/avocado-hd.jpg,800,520,157787
+bread,"Whole Grain Bread",assets/diet/foods/bread-hd.jpg,800,520,289817
+peanutButter,"Peanut Butter",assets/diet/foods/peanutButter-hd.jpg,800,290,87394
+salmon,"Salmon, Cooked",assets/diet/foods/salmon-hd.jpg,800,290,110655
+tuna,"Tuna, Canned in Water",assets/diet/foods/tuna-hd.jpg,800,290,99108
+pasta,"Whole Wheat Pasta, Cooked",assets/diet/foods/pasta-hd.jpg,800,290,104112
+broccoli,"Broccoli, Cooked",assets/diet/foods/broccoli-hd.jpg,800,290,95703
+berries,"Mixed Berries",assets/diet/foods/berries-hd.jpg,800,290,89953
+cottageCheese,"Cottage Cheese",assets/diet/foods/cottageCheese-hd.jpg,800,290,80694
+potato,"Potato, Boiled",assets/diet/foods/potato-hd.jpg,800,290,80105
+cookingOil,"Vegetable Cooking Oil",assets/diet/foods/cookingOil-hd.jpg,800,290,77260
+oliveOil,"Olive Oil",assets/diet/foods/oliveOil-hd.jpg,800,290,68536
+cucumber,"Cucumber",assets/diet/foods/cucumber-hd.jpg,800,290,69072
+tomato,"Tomato",assets/diet/foods/tomato-hd.jpg,800,290,75586
+orange,"Orange",assets/diet/foods/orange-hd.jpg,800,290,76071
+sweetCorn,"Sweet Corn, Cooked",assets/diet/foods/sweetCorn-hd.jpg,800,290,82983
+lowFatMilk,"Low-Fat Milk",assets/diet/foods/lowFatMilk-hd.jpg,800,290,57962
+whey,"Whey Protein Powder",assets/diet/foods/whey-hd.jpg,800,290,63261

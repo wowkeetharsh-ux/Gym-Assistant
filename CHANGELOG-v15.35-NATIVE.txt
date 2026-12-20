@@ -1,0 +1,26 @@
+GYM ASSISTANT v15.35 — NATIVE ANDROID AUDIO / BACKGROUND ALARM INTEGRATION
+
+BASE: Gym Assistant AppMint v15.35-Onboarding-Fitness-Level-Click-Fix.
+
+PRESERVED:
+- Original onboarding, gender-specific Home dashboards and themes.
+- Existing HTML/CSS screen layouts and interactions.
+- Existing exercise, workout, weekly plan, diet, progress and Alarm Center rules.
+- Existing local JSON datasets, all packaged images, 25 MP4 video clips, and alarm reference images.
+
+NATIVE ADDITIONS:
+- Android WebView host loads the original local index.html and bundled assets.
+- JavaScript bridge synchronizes the existing Alarm Center records/settings to native Android scheduling.
+- AlarmManager with exact-alarm permission and inexact fallback.
+- Reboot, clock and time-zone restoration receiver.
+- Foreground media playback service, alarm notification, Snooze and Dismiss actions.
+- Native playback of selected uploaded alarm audio from app-private storage.
+- Android TextToSpeech alarm announcement and vibration.
+
+UI CHANGE: No Alarm Center or other app screen redesign. Only native bridge calls are added to the existing alarm persistence, uploaded-audio and ringing flows.
+
+VALIDATION STATUS:
+- Original archive passed ZIP integrity test before integration.
+- UI/data/media files were copied unchanged into the combined project, apart from the required small native alarm bridge additions in index.html.
+- Android SDK/Gradle toolchain is not installed in this editing environment; a release APK still requires the supplied GitHub Actions build or Android Studio build.
+- Alarm behavior must be verified on a real Android device, especially Xiaomi/HyperOS background restrictions.

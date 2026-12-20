@@ -1,0 +1,39 @@
+GYM ASSISTANT v15.23 — REFERENCE-MATCHED WEEKLY PLAN BUILDER
+
+Base
+- Built from the complete v15.22 AppMint Web/HTML project.
+- Preserves the v15.20 Home actions (Start Workout, Create Your Workout / Your Workout, Create Plan), the 76-exercise catalogue, existing custom routines, weekly plans, 24 added YMove MP4 clips plus the previously bundled Inverted Row MP4, onboarding, sessions, and the existing assets.
+
+Screen 1 — Create Your Plan
+- Reworked the form to match the approved three-screen design.
+- Added selectable Plan Type cards: 7 Days Plan (Weekly) and Custom Plan (Your Choice).
+- Added selectable Gym Workout, Home Workout, and Mixed Workout cards.
+- Added selectable Muscle Gain, Fat Loss, Strength, and Fitness goal cards.
+- Kept the plan name and synchronized the cards to the saved plan fields.
+
+Screen 2 — Set Weekly Plan
+- Replaced the plain full-width focus dropdown rows with reference-style day cards.
+- Each day shows a weekday chip, gender-themed muscle illustration, focus name, exercise count / next action, edit control, and chevron.
+- Tapping a focus or illustration opens a muscle-focus chooser with Rest / Recovery, Chest, Back, Shoulder, Arms, Legs, Abs, Glutes, Full Body, Mobility, and Cardio.
+- The initial schedule now uses the user's saved workout weekdays and focus areas when available. Unselected days remain Rest instead of showing every day as Rest.
+- Users can change any day's focus and edit that day's exercise list independently.
+
+Screen 3 — Set Workout
+- Added the muscle illustration and selected-day header.
+- Added search, horizontal muscle-group chips, and Male / Female / Standard demo filtering.
+- Exercise cards show preview image, name, target muscles, equipment, demo model, location and description.
+- Added a demo preview action and per-exercise selection.
+- Selected exercises expose individual Sets, Reps and Rest controls.
+- Added an Add Custom Exercise dialog with name, muscle group, equipment and instructions. Custom entries are saved inside the selected day and can be run without a video; the session clearly indicates when no demo video is attached.
+- Done returns to the weekly schedule; Save Plan stores the complete day-by-day plan locally.
+
+Gender themes
+- Male uses blue accents and male muscle illustrations.
+- Female uses pink accents and female muscle illustrations.
+- Layout, navigation and available planner features remain the same for both themes.
+
+Storage and compatibility
+- Existing weekly plans and custom plans keep their existing localStorage keys.
+- New plans include an optional planType field; older saved plans remain readable and default to the weekly plan selection in the editor.
+- Weekly plans remain local to the current WebView/device; no account sync or API is added.
+- Custom exercises are stored inside the relevant weekly-plan day. They do not create a global exercise-library entry.

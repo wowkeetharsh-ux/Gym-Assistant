@@ -1,0 +1,14 @@
+GYM ASSISTANT v15.19 — YOUR PLANS / CUSTOM ROUTINE BUILDER
+
+- Connected the existing Home bottom-navigation “Exercises” item to a complete Exercise Library.
+- Included all 76 exercise records: both Male and Female demonstration-model entries plus the previous records whose demo model is not tagged. Demo gender is a visual label, not an eligibility restriction.
+- Added search by exercise name, muscle, equipment, instructions and description.
+- Added filters for Home Workout, Gym Workout, Male demo, Female demo, standard/untagged demo, muscle group and difficulty/mobility.
+- Added per-exercise preview using the existing guided demo/session screen.
+- Added “Your Plans” sections: Exercises, Create Plan and Saved Plans.
+- Users can select multiple exercises, name a routine, change exercise order, remove exercises and set each exercise's Sets (1–5), Reps (1–100) and Rest (0–300 seconds).
+- Saved routines persist locally on the device using localStorage; no API, account or backend is required.
+- Added Edit, Delete, Start and sequential Next Exercise flow for saved routines. Completion count is stored locally.
+- Custom routine sessions use the user's saved sets, reps and rest values, not the auto-generated prescription.
+- Extended set progress indicators to five sets to match the custom plan builder limit.
+- Existing personalized routines, onboarding, gender themes, 76-exercise catalogue and bundled local MP4 assets retained.

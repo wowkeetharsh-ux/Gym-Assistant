@@ -1,0 +1,31 @@
+GYM ASSISTANT v15.19 — QA REPORT
+
+Static checks:
+- Inline JavaScript syntax: PASS (node --check).
+- Exercise JSON parse: PASS.
+- Exercise records: 76; unique slugs: 76.
+- Poster assets: 76 present; 0 missing.
+- Bundled YMove MP4 assets: 24 present.
+- New custom-routine page present in post-page registry: PASS.
+- All custom UI element IDs unique: PASS.
+- Home and Gym demo filters use explicit workoutPlaces where available and an equipment-based fallback for older records.
+- Male/Female demo filters use demoModelGender; untagged older records remain visible under Standard / untagged.
+- Saved plans use localStorage key gymAssistantCustomPlansV1.
+
+Browser interaction checks (headless Chromium + Playwright with an in-memory localStorage shim):
+- Male Home -> Exercises opens the full custom library: PASS.
+- Female Home -> Exercises opens the same library with female theme: PASS.
+- All library count: 76 of 76: PASS.
+- Male demo filter count: 15; Female demo filter count: 9: PASS.
+- Search by exercise name: PASS.
+- Add exercise -> Create Plan -> edit name/sets/reps/rest -> Save & Start: PASS.
+- Custom session received the saved 4 sets, 9 reps and 45-second rest values: PASS.
+- Two-exercise custom plan navigated to the next exercise and returned to Saved Plans on completion: PASS.
+- Saved plan persisted in localStorage and completion count incremented: PASS.
+- Runtime JavaScript errors during tested flows: 0.
+
+Device verification still required:
+- Import the ZIP in AppMint and check layout/scrolling on the target Android tablet.
+- Test search and every filter on-device.
+- Create, save, edit, reorder, delete and restart a custom plan; close/reopen the app to confirm local persistence.
+- Play local MP4 demos offline and confirm remote demos require a connection unless previously saved offline.

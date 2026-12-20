@@ -1,0 +1,9 @@
+GYM ASSISTANT v15.25 QA REPORT
+
+- Food library JSON: 45 records retained; IDs unique.
+- Food image assets: 18 generated HD square food images added and mapped to matching records. Other records retain only their previous explicitly mapped local photo or category placeholder; no unrelated generated photo was assigned.
+- Food preference: multi-select state supports any combination; All Foods selects all three; deselecting All Foods retains a vegetarian fallback to avoid an empty diet filter.
+- Legacy preference values vegetarian / eggetarian / nonveg are normalized for compatibility.
+- Meal generator and food filter use selected preference set.
+- AppMint / Xiaomi Pad 6 runtime test still required.
+- Nutrition values remain approximate generic estimates; generated photos are illustrative and do not validate nutrition.

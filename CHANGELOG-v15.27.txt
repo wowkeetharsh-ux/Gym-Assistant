@@ -1,0 +1,14 @@
+Gym Assistant v15.27 — Diet Plan Overview Redesign
+
+- Redesigned the Diet Plan main screen to match the supplied reference layout.
+- Added Plan Overview / Create Plan / My Plans / Food Library tabs.
+- Added daily calorie ring and Protein, Carbs, Fat progress bars.
+- Added Edit Plan, Create New, Reset Plan, Delete Plan and Duplicate actions.
+- Added date navigation and quick access to the 7-day Weekly Diet Plan.
+- Added six photo-led meal cards with meal timing, ingredients, calorie and macro summary, completion control and details action.
+- Added Water Intake progress and Meal Progress panel.
+- Added Quick Actions for custom meal, custom plan, meal templates, calorie calculator and auto generation.
+- Added five-item bottom navigation for Home, Workout, Diet, Progress and More.
+- Applied matching blue male / pink female themes.
+- Fixed embedded food catalogue image references so all 45 food records resolve to bundled images.
+- Retained existing exercise, video, weekly workout, food library and diet setup assets/features.

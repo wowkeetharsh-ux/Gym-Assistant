@@ -1,0 +1,8 @@
+Gym Assistant v15.26 – Food Library Image Completion
+
+- Replaced blank, placeholder, mismatched and visibly soft Food Library thumbnails.
+- Added 45 unique local image files and mapped every Food Library record to its own image path.
+- Used generated food-photo crops and matching Food Library preview thumbnails; preview-derived crops were sharpened and upscaled for card display.
+- Kept food IDs, names, categories, nutrition values, serving sizes and allergy metadata unchanged.
+- Kept existing Workout, Exercise, Video, Weekly Plan and Diet flows intact.
+- Preserved multi-select Vegetarian, Eggetarian, Non-Vegetarian and All Foods preference logic.

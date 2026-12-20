@@ -1,0 +1,32 @@
+GYM ASSISTANT v15.28 — PROGRESS CENTER + SEX-AWARE DIET SAFETY
+
+Base: v15.27 Diet Plan Overview redesign. Existing onboarding, Home dashboards, Create Plan, Weekly Workout Planner, Custom Workouts, 76-exercise library, 25 bundled MP4 videos, 45-food Diet Library and existing Diet flows are retained.
+
+PROGRESS CENTER
+- Replaced the former small Progress report destination with a full Progress Center, opened from the Home Progress shortcut, Home bottom navigation and the Diet footer's Progress item.
+- Added the five main sections from the supplied reference: Overview, Body Stats, Workout, Nutrition and History.
+- Overview includes estimated workout calories, completed workout count, current streak, goal progress, weekly activity, body stats/BMI estimate, before/latest progress-photo comparison, body measurements, weight trend and More Progress Tools.
+- Added Progress Photos (up to 10 locally compressed photos), weight logging, chest/waist/arms/shoulders/thigh measurements, workout history, nutrition progress, estimated calorie tracker, achievements, goal editor and JSON report export.
+- Progress values are driven by saved local workout, weight, measurement, photo and meal-completion records. The app does not insert demo workout statistics.
+- Goal progress uses saved weight change when a valid target exists; otherwise it reflects logged weekly workout adherence. Edit Goal lets the user set goal, target weight and weekly workout days; incompatible target directions are rejected.
+- Workout energy expenditure is explicitly labelled an estimate based on logged duration, latest weight and a generic activity-intensity assumption. It is not a measured value.
+- Male Progress uses the dark navy/electric-blue theme and male hero artwork. Female Progress uses the same layout with a dark plum/neon-pink theme and female hero artwork.
+
+SEX-AWARE DIET SETUP AND SAFETY
+- Pregnancy and breastfeeding status controls are displayed only when the saved onboarding profile is Female. Male profiles do not see these questions; legacy Male pregnancy values are normalized to Not Applicable.
+- General medical-condition screening (diabetes, kidney, heart, high blood pressure, thyroid, eating-disorder history and other condition) is shown for both profiles.
+- Selecting pregnancy/breastfeeding for Female profiles, any listed medical condition, an age below 18 or above 80, unsupported measurements, extreme BMI, or an invalid energy estimate disables personalized automatic calorie/macronutrient generation.
+- When a profile requires professional review, the app opens a safety screen instead of generating a personal 7-day prescription. Existing personal meal plans, saved plans and old macro targets are not surfaced through Dashboard/Weekly/My Plans or Progress Nutrition while the restriction is active. Food Library remains available for general food information; adding foods to a personalized meal plan is paused.
+- Diet Settings safety copy is sex-aware: Pregnancy/breastfeeding guidance is shown for Female profiles only.
+- Adult energy calculations remain offline estimates using Mifflin-St Jeor BMR plus a self-reported activity multiplier and conservative goal adjustment. Protein, fat and carbohydrate values are derived estimates, not exact measurements or medical nutrition therapy.
+- BMI is labelled an estimate/screening measure, not a diagnosis. The app advises a qualified clinician or registered dietitian for medical conditions, pregnancy/breastfeeding, minors, unsupported profiles or prescribed diets.
+- Corrected target-weight prefill to use the onboarding target weight when present, instead of silently replacing it with current weight.
+- Progress Nutrition hides old personal meal totals/macros when the current profile requires professional review. Progress exports omit the saved personal diet plan in that state.
+
+INSTALL
+- Import this ZIP into AppMint as a Web / HTML project. The entry point is index.html at the ZIP root.
+- Progress records, photos and measurements are stored locally in the WebView. Clearing app/WebView data or uninstalling can remove this data; there is no cloud sync or backend.
+
+LIMITATIONS
+- No nutrition target is guaranteed to be exact. Food composition, recipes, serving sizes, health status and activity vary. Use packaged-food labels for branded products. This app is not medical nutrition therapy and should not be presented as a medical device or clinical diet planner.
+- Import into AppMint, APK build and real-device validation on the Xiaomi Pad 6 have not yet been performed in this environment.

@@ -1,0 +1,18 @@
+QA REPORT — GYM ASSISTANT v15.21
+
+Static checks passed:
+- Inline application JavaScript passed Node syntax validation.
+- Weekly planner page is registered in the app's post-onboarding page navigation.
+- Three separate planner screens and all required form/list controls are present.
+- Weekly plans use a dedicated localStorage key, separate from quick custom routines.
+- The code includes seven weekday slots, day-focus selection, day-specific exercise selection, and per-exercise sets/reps/rest fields.
+- Saved-plan rendering includes start-day, edit, and delete handlers.
+- Planner styling follows the saved profile gender: blue for Male and pink for Female.
+- The 76 exercise records, 76 poster files, and 25 bundled MP4 assets are retained from v15.20.
+- ZIP archive integrity test passed.
+
+Not yet device-verified:
+- Import and launch inside AppMint WebView.
+- Weekly-plan persistence across app restarts in the target WebView.
+- End-to-end weekly-day session playback and completion on Xiaomi Pad 6.
+- Responsive layout and video playback on the physical device.

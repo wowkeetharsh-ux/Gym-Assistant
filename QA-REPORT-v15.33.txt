@@ -1,0 +1,16 @@
+Gym Assistant v15.33 – Shared Alarm Theme
+
+- Alarm Center uses one shared black/charcoal + neon-lime theme for male and female profiles.
+- The main app themes remain unchanged: male remains blue, female remains pink outside the Alarm section.
+- Alarm screens, cards, inputs, repeat-day selectors, active switches, sliders, buttons, navigation and ringing overlays share the same lime accent palette.
+- Male and female ringing portraits remain profile-specific. The male alarm portrait uses a lime-lit version; the female portrait is shown in grayscale with a dark overlay so it does not introduce the former pink alarm palette.
+- No Native Android AlarmManager, background-service or GitHub integration was added; scope remains the AppMint HTML project.
+
+Validation:
+- JavaScript syntax checked with Node.js --check.
+- 45 food records and all referenced local food images verified.
+- 76 exercise records verified.
+- 25 local MP4 files verified.
+- Both alarm hero assets present.
+- ZIP integrity verified with no corrupt members.
+- Actual AppMint import / Xiaomi Pad 6 runtime test remains to be performed.

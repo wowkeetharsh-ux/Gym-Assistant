@@ -1,0 +1,10 @@
+Food data notes for Gym Assistant v15.24
+
+All values in diet-food-library.json are approximate generic estimates per 100 g edible portion. Ingredient values reflect common generic food composition references and rounded typical values; prepared dish values are recipe estimates and vary by household recipe, water content, oil, brand, serving size and cooking method. Always use the packaged label where available.
+
+USDA FoodData Central: https://fdc.nal.usda.gov/
+USDA data licensing: https://fdc.nal.usda.gov/api-guide/ (FoodData Central data are public domain / CC0 1.0; USDA asks that it be listed as the source).
+
+Indian Food Composition Tables 2017, National Institute of Nutrition / ICMR: https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf. The publication's copyright page states that electronic-format storage or reproduction for creating a product requires prior written permission. Accordingly, this release does not copy that table's nutrient data.
+
+This starter library is not a substitute for dietitian review, product labels or clinical nutrition advice.

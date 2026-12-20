@@ -1,0 +1,15 @@
+GYM ASSISTANT v15.35 — QA REPORT
+
+PASS — JavaScript syntax check (Node --check).
+PASS — Browser startup completed without JavaScript page errors.
+PASS — Beginner fitness-level card can be selected.
+PASS — Intermediate fitness-level card can be selected.
+PASS — Advanced fitness-level card can be selected.
+PASS — Selected card receives selected styling and aria-pressed=true.
+PASS — Next is disabled before selecting a fitness level and enabled after selection.
+PASS — Full onboarding path from Gender through Workout Location completed in browser test.
+PASS — Existing later onboarding controls were attached and functional after restoring the missing workout-session return handler.
+
+Not device-verified:
+- AppMint import/build and Xiaomi Pad 6 touch test remain to be performed by the user.
+- Native Android alarm/background behavior is outside this AppMint HTML package.

@@ -1,0 +1,9 @@
+GYM ASSISTANT v15.35 — FITNESS LEVEL ONBOARDING FIX
+
+- Restored the missing returnFromInvertedSession() handler used by Workout Player Back, Exit, Skip, and completion flows.
+- The missing function previously caused a ReferenceError during startup while binding workout-session controls. Because startup stopped at that point, remaining handlers (including Fitness Level choices and later onboarding controls) were never registered.
+- Added delegated click handling for Beginner, Intermediate, and Advanced cards in the Fitness Level screen.
+- Added accessible aria-pressed state and explicit selected styling updates when a level is chosen.
+- Next remains disabled until a Fitness Level is selected, then becomes enabled immediately.
+- Kept all existing onboarding steps, saved-profile behavior, workout player, exercise library, videos, diet, progress, alarms, and male/female themes unchanged.
+- This is an AppMint HTML/WebView package fix. No native Android or GitHub integration was added.

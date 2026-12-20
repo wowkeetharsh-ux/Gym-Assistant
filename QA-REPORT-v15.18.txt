@@ -1,0 +1,24 @@
+GYM ASSISTANT v15.18 — QA REPORT
+
+Files verified:
+- 24 supplied MP4 files exist and are readable by ffprobe.
+- All supplied clips are 720x1280 portrait MP4; durations range from 8.24 to 27.76 seconds.
+- 24 local MP4s copied to assets/exercise-library/videos/{male,female}/.
+- 24 matching poster JPGs generated.
+- Exercise records: 76 total; 5 existing matches updated; 19 new records added.
+- Demo model split: 15 male, 9 female.
+- Location split: 8 Home + Gym, 16 Gym-only.
+- The 25th catalogue item (Cable Lateral Raise) was not among the uploaded 24 and was not fabricated.
+- index.html embedded exercise-library JSON synced with data/exercise-library.json.
+- CSV inventory and licensing note included.
+- Existing CDN demos remain for exercises whose files were not supplied; newly added 24 demos use localVideo paths.
+
+Static checks to run after AppMint import:
+1. Open Exercise Library and check new titles/posters.
+2. Choose Home Workout and confirm cable/machine/barbell entries are filtered out for the 24 new clips.
+3. Choose Gym Workout and confirm all 24 new entries are eligible.
+4. Play one male and one female demo; each should load from the bundled local path.
+5. Verify workout schedule and start-today behavior from v15.17 remain intact.
+
+No real AppMint/WebView runtime build was available in this packaging step; on-device import and playback verification remain required.
+- Routine candidate ranking prefers the selected profile gender's demonstration model after muscle-target matching; it falls back to other model demos rather than removing otherwise appropriate exercises.

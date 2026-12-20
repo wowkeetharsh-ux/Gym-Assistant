@@ -1,0 +1,22 @@
+GYM ASSISTANT v15.35 NATIVE QA REPORT
+
+SOURCE PACKAGE
+- Input archive: Gym-Assistant-AppMint-v15.35-Onboarding-Fitness-Level-Click-Fix.zip
+- Original archive integrity: PASS (zipfile.testzip returned no corrupt entry)
+- Original archive entries: 322
+- Original bundled MP4 clips: 25
+- Original JPG assets: 186
+- Original PNG assets: 38
+- Original exercise library: 76 records (as stated by v15.34 QA and v15.35 README)
+- Original food library: 45 records (as stated by v15.28 README)
+
+NATIVE INTEGRATION
+- Native Android WebView points to the original app entry point and local assets.
+- Android AlarmManager/receiver/service/notification/boot restoration sources added.
+- User uploaded audio bridge copies the chosen alarm file to app-private native storage.
+- HTML localStorage/IndexedDB remain the app-facing stores.
+
+NOT DEVICE-VERIFIED
+- APK compilation needs Android SDK + Gradle 8.13 / Java 17.
+- Exact-alarm special access, Android 13+ notifications, full-screen alarm display, reboot restore, and Xiaomi/HyperOS battery behavior need device tests.
+- Custom audio background playback, TTS language availability, image/camera picker and local MP4 playback need testing on target devices.

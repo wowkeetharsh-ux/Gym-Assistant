@@ -1,0 +1,12 @@
+GYM ASSISTANT v15.21 — DAY-BY-DAY WEEKLY PLAN BUILDER
+
+- Preserved v15.20 Home, official Start Workout, Create Your Workout, existing 76-exercise library, 24 newly added user-provided MP4 videos, and quick custom routines.
+- Added a separate Weekly Plan tab in Your Plans.
+- Added a three-screen flow: plan name/style/goal; seven-day muscle-focus schedule; per-day exercise picker.
+- Each day can be assigned a muscle focus or Rest. Each training day can have its own exercise selection.
+- Every selected exercise has editable sets, reps, and rest values.
+- Weekly plans are stored locally in the WebView using a dedicated localStorage key, separate from quick custom plans and app-generated routines.
+- Saved weekly plans show their seven-day schedule and allow starting any configured training day, editing the plan, or deleting it.
+- Starting a weekly-plan day reuses the existing guided exercise session and advances through that day's selected exercises in order.
+- Male theme remains blue; Female theme remains pink across all three planner screens.
+- Exercise demo model (male/female/standard) is informational only; it does not restrict exercise selection.

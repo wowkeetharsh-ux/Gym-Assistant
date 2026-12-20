@@ -1,0 +1,8 @@
+GYM ASSISTANT v15.22 — HOME CREATE PLAN ENTRY
+
+- Added a dedicated Create Plan card to the Home screen, below the Today's Workout hero and above fitness metrics.
+- Added the same CTA to Male (blue) and Female (pink) Home dashboards.
+- The CTA opens the existing functional three-screen Weekly Plan Builder directly: Create Your Plan -> Set Weekly Plan -> Choose Exercises.
+- The existing Start Workout and Create Your Workout actions remain separate and unchanged.
+- Back from the first planner screen returns to Home when launched from Home; launch from Your Plans preserves the existing return behavior.
+- No exercise records, local video files, or existing saved-plan formats were changed.

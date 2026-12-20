@@ -1,0 +1,8 @@
+GYM ASSISTANT v15.25 — HD FOOD PHOTOS + MULTI-SELECT DIET PREFERENCES
+
+- Added original generated high-resolution square food photography for 18 matching Food Library items (oats, milk, banana, egg, paneer, chicken, white rice, brown rice, roti, dal, poha, idli, soya chunks, chickpeas, rajma, peanuts, almonds, apple).
+- Food image files are bundled locally and work offline.
+- Food preference is now multi-select: Vegetarian, Eggetarian and Non-Vegetarian can be combined.
+- Added “सर्वाहारी · All Foods” shortcut to select all three preferences. Individual selections remain independently editable.
+- Updated meal generation, filtering, dashboard labels and preference settings for multi-select values. Existing single-choice saved preferences are migrated safely.
+- Retained all existing workout, exercise, video, weekly plan and diet features.

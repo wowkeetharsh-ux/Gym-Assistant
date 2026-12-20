@@ -1,0 +1,18 @@
+Gym Assistant v15.34 — Reference-Style Guided Workout Player
+
+- Rebuilt the exercise session screen to match the supplied Workout reference: wide demo player, exercise title and target muscles, How to Perform panel with muscle illustration, three-part target/timer/sets display, set progress, and clear session controls.
+- Added custom video controls: play/pause, sound, seek, fullscreen, and Video on/off. Native browser controls are disabled so the UI remains consistent in AppMint WebView.
+- Added profile-aware workout styling: Male uses the app's blue theme and male muscle illustrations; Female uses the app's pink theme and female muscle illustrations.
+- Replaced the misleading fixed exercise countdown for ordinary strength movements with an elapsed set stopwatch. Rep-based exercises are progressed by completed reps, sets and rest; the video clip length is never used as the exercise work duration.
+- Added exercise-specific timed intervals for selected mobility, recovery, release and carry movements. Selected unilateral movements include a side-switch step before the set can finish.
+- Added per-side repetition targets for alternating lateral lunge, cradle walk and fire hydrant circles.
+- Improved default rep/sets/rest starting targets by goal, training level, age band and compound/isolation type. Explicit sets/reps/rest chosen in Custom Plans remain respected.
+- Added manual rest, skip exercise, next exercise, side switch, workout elapsed time, demo offline save entry, and return-to-list controls.
+- Kept the prior AppMint HTML structure and existing Home, Diet, Progress, Alarm, Weekly Planner, 76 exercise records, 45 food items, and bundled local video files.
+
+Important timing rule:
+- Demo video duration is for the demonstration clip only.
+- Rep-based resistance movements use repetitions per set plus elapsed set time, not an arbitrary work-duration countdown.
+- Timed mobility/recovery/hold/carry movements use a specific countdown and per-side instructions where applicable.
+- The default targets are general starting values, not medical or individualized coaching prescriptions. Users should select a manageable load and stop if form breaks down or pain occurs.
+- Matched the reference's primary action: rep-based sets use one “Set Complete” confirmation after the user has performed the displayed reps; the app does not pretend to count repetitions with a device sensor.

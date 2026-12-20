@@ -1,0 +1,9 @@
+GYM ASSISTANT v15.20 — HOME CUSTOM WORKOUT ENTRY
+
+- Added a second CTA immediately below the official Start Workout button on both Male (blue) and Female (pink) home dashboards.
+- Before the first saved custom plan, the CTA reads “Create Your Workout” and opens the complete exercise library.
+- After at least one valid custom plan is saved, the CTA changes to “Your Workout” and opens Saved Plans.
+- The CTA automatically reverts to “Create Your Workout” if the last saved plan is deleted.
+- Kept the built-in Start Workout action separate; it continues to launch the app-generated workout.
+- Reused the existing custom routine builder and its per-exercise sets, reps, rest, order, edit, and save/start flows.
+- Retained the Male blue and Female pink visual treatments and all existing v15.19 assets/data.
