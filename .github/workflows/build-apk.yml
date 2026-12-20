@@ -112,10 +112,10 @@ jobs:
       - name: Install native Android alarm and TTS components
         run: python3 tool/patch_android.py
 
-      - name: Inspect generated alarm scheduler source
+      - name: Fix Kotlin JSON list inference for current Android toolchain
         run: |
-          echo "===== AlarmScheduler.kt ====="
-          nl -ba android/app/src/main/kotlin/com/gymassistant/gym_assistant/AlarmScheduler.kt | sed -n '1,90p'
+          sed -i 's/?: emptyList()))/?: emptyList<Int>()))/' android/app/src/main/kotlin/com/gymassistant/gym_assistant/AlarmScheduler.kt
+          grep -n 'put("days"' android/app/src/main/kotlin/com/gymassistant/gym_assistant/AlarmScheduler.kt
 
       - name: Resolve packages
         run: flutter pub get
