@@ -132,8 +132,8 @@ jobs:
               raise SystemExit("Generated Android Gradle settings file not found")
 
           source = settings.read_text(encoding="utf-8")
-          pattern = r'(id\\s*\\(?\\s*["\\']com\\.android\\.application["\\']\\s*\\)?\\s+version\\s+["\\'])[^"\\']+(["\\'])'
-          updated, count = re.subn(pattern, r'\\g<1>9.3.2\\g<2>', source, count=1)
+          pattern = r"""(id\s*\(?\s*["']com\.android\.application["']\s*\)?\s+version\s+["'])[^"']+(["'])"""
+          updated, count = re.subn(pattern, r"\g<1>9.3.2\g<2>", source, count=1)
           if count != 1:
               raise SystemExit("Could not find the Android application plugin version in " + str(settings))
           settings.write_text(updated, encoding="utf-8")
@@ -142,13 +142,13 @@ jobs:
           if not wrapper.exists():
               raise SystemExit("Gradle wrapper properties not found")
           wrapper_text = wrapper.read_text(encoding="utf-8")
-          match = re.search(r'gradle-(\\d+)\\.(\\d+)(?:\\.\\d+)?-(?:all|bin)\\.zip', wrapper_text)
+          match = re.search(r'gradle-(\d+)\.(\d+)(?:\.\d+)?-(?:all|bin)\.zip', wrapper_text)
           if not match:
               raise SystemExit("Could not determine Gradle wrapper version")
           version = (int(match.group(1)), int(match.group(2)))
           if version < (9, 5):
               wrapper_text, changes = re.subn(
-                  r'gradle-\\d+\\.\\d+(?:\\.\\d+)?-(?:all|bin)\\.zip',
+                  r'gradle-\d+\.\d+(?:\.\d+)?-(?:all|bin)\.zip',
                   'gradle-9.5.0-all.zip',
                   wrapper_text,
                   count=1,
