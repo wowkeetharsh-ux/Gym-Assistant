@@ -29,6 +29,11 @@ jobs:
           test -f lib/main.dart
           test -f tool/patch_android.py
 
+      - name: Remove stale unused imports from bundled snapshot
+        run: |
+          sed -i "/package:path_provider\/path_provider.dart/d" lib/fitness_core.dart
+          sed -i "/package:flutter\/material.dart/d" test/widget_test.dart
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
