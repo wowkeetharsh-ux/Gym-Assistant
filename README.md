@@ -1,43 +1,43 @@
 # Gym Assistant — Native Android / Flutter
 
-This repository is the native Flutter Android source for Gym Assistant. The Android host is generated from the Flutter stable toolchain in CI, then `tool/patch_android.py` installs the Kotlin alarm/voice components and Android manifest permissions.
-
-The complete native source snapshot is stored at [`source/gym-assistant-native-source.tar.gz`](source/gym-assistant-native-source.tar.gz). GitHub Actions extracts this exact snapshot before formatting, tests and APK build, so the checked-in source archive is the CI build source of truth.
+Native Flutter Android source for Gym Assistant. The native app source snapshot is stored as nine small Base64 chunks under `source/chunks/`. GitHub Actions reassembles and extracts those exact bytes before running the Flutter build.
 
 ## Included in this native source branch
 
-- First-run profile setup: Male/Female, gender-aware Blue/Pink UI, fitness goal, muscle focus, experience, age, height, weight, workout style, activity level, multi-select food preferences and allergies.
-- 76 exercise records loaded from local JSON, with per-level recommendations for sets, reps, estimated set time, rest and form cues.
-- Workout player with set stopwatch, rest countdown, next-set flow and spoken coaching prompts.
-- 45 local food records, Indian/International filters, multi-select Vegetarian/Eggetarian/Non-Vegetarian preferences, Omnivore shortcut, allergies filtering and conservative nutrition estimates.
-- Diet safety gate: age under 18, medical-condition flags, pregnancy and breastfeeding pause personal calorie/meal generation; pregnancy/breastfeeding fields are shown only for Female profiles.
-- Progress: weight log, body measurements, Before/After photo capture or gallery selection, local photo storage, deletion confirmation and workout history.
-- Weekly day-by-day muscle split editor.
-- Alarm Center with black/lime design for both genders; alarms/reminders persist in native Android storage, are restored after reboot/time/time-zone changes, use exact alarms when the user grants Alarms & reminders access, and fall back to inexact scheduling otherwise.
-- TTS Voice Coach using Android's installed TextToSpeech engine in the foreground app (Flutter TTS) and Android native TextToSpeech inside a foreground media-playback service for alarm announcements. Hindi/English, speech rate and Male/Female pitch profile are configurable; actual voice availability depends on speech data installed on the device.
-- GitHub Actions runs formatting, static analysis, unit tests and builds a release APK artifact.
+- First-run profile setup: Male/Female, gender-aware Blue/Pink UI, fitness goal, muscle focus, experience, equipment, age, height, weight, activity level, food preferences and allergies.
+- Local JSON exercise library (76 records) with level-aware sets, reps, estimated set time, rest and form cues.
+- Workout player with rep/set flow, set stopwatch, time-based exercise countdown, rest timer and spoken coaching cues.
+- Local JSON food library (45 records), Indian/International filters, Vegetarian/Eggetarian/Non-Vegetarian multi-select, Omnivore shortcut, allergy filtering and estimated nutrition.
+- Diet safety gate for under-18 profiles and flagged health conditions; pregnancy and breastfeeding fields are shown only for Female profiles. Personalised diet generation is paused for safety flags.
+- Progress tracking: weight, measurements, Before/After photos via Camera or Gallery, local photo storage, delete confirmation and workout history.
+- Day-by-day weekly workout planner.
+- Alarm Center uses a consistent black/lime theme for both genders. Alarms are persisted in native Android storage, restored after reboot/time/time-zone changes, scheduled with exact alarms when the user grants special access, and scheduled inexactly otherwise.
+- Native Android TextToSpeech for alarm announcements in a foreground media-playback service with a visible stop/snooze notification. Flutter TTS handles in-app Hindi/English voice coaching, rate/pitch and short event-based announcements.
+- GitHub Actions performs Flutter format, analysis, tests and release APK build.
 
 ## Build locally
 
 ```bash
+cat source/chunks/part*.b64 | base64 --decode | tar -xz -C .
+flutter create --platforms=android --org com.gymassistant --project-name gym_assistant .
+python3 tool/patch_android.py
 flutter pub get
-python3 tool/patch_android.py   # after `flutter create --platforms=android --org com.gymassistant --project-name gym_assistant .`
 dart format lib test
 flutter analyze --no-fatal-infos
 flutter test
 flutter build apk --release
 ```
 
-## Android alarm permissions and behaviour
+## Background alarm behaviour
 
-The app requests `SCHEDULE_EXACT_ALARM` access for user-created, time-specific reminders. On Android 12+ the user may need to enable **Settings → Apps → Special app access → Alarms & reminders**. When access is not granted the scheduler uses an inexact idle-allowed alarm, so delivery may be delayed. The Kotlin `BootReceiver` restores saved alarms after reboot, time changes and permission changes. Alarm speech runs in a visible Android foreground-service notification while the spoken reminder is active. Do not disable Gym Assistant notifications or force-stop the app if you expect background reminders.
+The app requests `SCHEDULE_EXACT_ALARM` access for exact user-scheduled reminders. On Android 12+ users may need to enable **Settings → Apps → Special app access → Alarms & reminders**. If that access is not granted, alarms use an inexact idle-allowed fallback and may be delayed. The BootReceiver restores saved reminders after reboot, time changes, timezone changes and exact-alarm permission changes. Alarm speech uses a visible Android foreground-service notification while playing. Do not force-stop the app or disable its notifications if background reminders are expected.
 
-The app does not request microphone, contacts, location or health-sensor permissions. It currently provides spoken TTS output and reminder announcements; it does not run an always-listening wake-word service or accept voice commands. Voice output uses installed Android TTS language data; it does not use a cloud TTS API. Exact alarm delivery, vendor battery-management behaviour, TTS language availability and service start restrictions must still be device-tested on Xiaomi/MIUI/HyperOS and other OEM devices.
+The app does not request microphone, contacts, location or health-sensor permissions. It currently provides spoken TTS output and scheduled reminder announcements; it does not run an always-listening wake-word engine and does not accept voice commands. Voice availability depends on installed Android TTS language data. Alarm precision and vendor battery-management behaviour still require device testing on Xiaomi/HyperOS and other OEMs.
 
 ## Nutrition safety
 
-Food values are approximate reference values, not medical prescriptions. The app blocks automatic personalised diet generation for under-18 profiles and profiles with flagged conditions, pregnancy or breastfeeding. Users with medical needs should consult a registered dietitian/clinician. BMI and calorie calculations are estimates.
+Food values are approximate reference estimates, not medical prescriptions. Personal diet generation is blocked for under-18 users and profiles with flagged conditions, pregnancy or breastfeeding. Users with health conditions should consult a registered dietitian/clinician.
 
-## Media note
+## Media assets not yet mirrored
 
-The native branch contains the 76 exercise records and 45 food records as JSON. The AppMint bundle's large MP4/video and HD food-photo binaries are not yet mirrored in this Git branch; the native UI therefore shows local data and visual placeholders where a media file has not been added. Add those binary assets through Git LFS or a release/media upload workflow before claiming offline exercise video playback and all food photos are included in the native APK.
+This native branch currently includes the 76 exercise records and 45 food records as JSON, but does not yet include the AppMint package's full 25 MP4 files or 45 HD food-photo binaries. Until those binary media assets are added, the native UI uses placeholders in places where a corresponding local image/video is unavailable. The AppMint ZIP remains a separate HTML/WebView build.

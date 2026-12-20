@@ -17,8 +17,17 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Extract complete native app source
-        run: tar -xzf source/gym-assistant-native-source.tar.gz -C .
+      - name: Preserve repository README
+        run: cp README.md /tmp/GYM_ASSISTANT_README.md
+
+      - name: Reassemble and extract complete native app source
+        shell: bash
+        run: |
+          cat source/chunks/part*.b64 | base64 --decode | tar -xz -C .
+          cp /tmp/GYM_ASSISTANT_README.md README.md
+          test -f pubspec.yaml
+          test -f lib/main.dart
+          test -f tool/patch_android.py
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
