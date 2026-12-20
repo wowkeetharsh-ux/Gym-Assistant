@@ -32,11 +32,17 @@ jobs:
         working-directory: android
         run: gradle :app:assembleRelease --no-daemon
 
+      - name: Locate generated APK
+        run: |
+          echo "APK files:"
+          find . -type f -name '*.apk' -print
+          test -n "$(find . -type f -name '*.apk' -print -quit)"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Gym-Assistant-v15.35-Native-Android-APK
-          path: app/build/outputs/apk/release/app-release.apk
+          path: '**/app-release.apk'
           if-no-files-found: error
           retention-days: 30
 
@@ -46,5 +52,5 @@ jobs:
         with:
           tag_name: gym-assistant-v15.35-native-${{ github.run_number }}
           name: Gym Assistant v15.35 Native APK ${{ github.run_number }}
-          files: app/build/outputs/apk/release/app-release.apk
+          files: '**/app-release.apk'
           generate_release_notes: true
