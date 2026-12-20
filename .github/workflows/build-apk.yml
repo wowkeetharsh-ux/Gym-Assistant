@@ -117,38 +117,49 @@ jobs:
           sed -i 's/?: emptyList()))/?: emptyList<Int>()))/' android/app/src/main/kotlin/com/gymassistant/gym_assistant/AlarmScheduler.kt
           grep -n 'put("days"' android/app/src/main/kotlin/com/gymassistant/gym_assistant/AlarmScheduler.kt
 
-      - name: Work around Android Gradle Lint crash in image_picker dependency
+      - name: Pin Android Gradle Plugin to lint-fixed 9.3.2
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
 
-          p = Path("android/app/build.gradle.kts")
-          if not p.exists():
-              raise SystemExit("Generated Android app Gradle Kotlin DSL file not found")
-          source = p.read_text(encoding="utf-8")
-          if "checkReleaseBuilds = false" not in source:
-              start = source.index("android {")
-              depth = 0
-              end = None
-              for i in range(start, len(source)):
-                  if source[i] == "{":
-                      depth += 1
-                  elif source[i] == "}":
-                      depth -= 1
-                      if depth == 0:
-                          end = i
-                          break
-              if end is None:
-                  raise SystemExit("Could not locate android block")
-              lint = """    lint {
-                  checkReleaseBuilds = false
-                  abortOnError = false
-              }
+          candidates = [
+              Path("android/settings.gradle.kts"),
+              Path("android/settings.gradle"),
+          ]
+          settings = next((p for p in candidates if p.exists()), None)
+          if settings is None:
+              raise SystemExit("Generated Android Gradle settings file not found")
 
-          """
-              source = source[:end] + lint + source[end:]
-              p.write_text(source, encoding="utf-8")
-          print("Release lint disabled for the known upstream lint detector crash; compilation remains enabled.")
+          source = settings.read_text(encoding="utf-8")
+          pattern = r'(id\\s*\\(?\\s*["\\']com\\.android\\.application["\\']\\s*\\)?\\s+version\\s+["\\'])[^"\\']+(["\\'])'
+          updated, count = re.subn(pattern, r'\\g<1>9.3.2\\g<2>', source, count=1)
+          if count != 1:
+              raise SystemExit("Could not find the Android application plugin version in " + str(settings))
+          settings.write_text(updated, encoding="utf-8")
+
+          wrapper = Path("android/gradle/wrapper/gradle-wrapper.properties")
+          if not wrapper.exists():
+              raise SystemExit("Gradle wrapper properties not found")
+          wrapper_text = wrapper.read_text(encoding="utf-8")
+          match = re.search(r'gradle-(\\d+)\\.(\\d+)(?:\\.\\d+)?-(?:all|bin)\\.zip', wrapper_text)
+          if not match:
+              raise SystemExit("Could not determine Gradle wrapper version")
+          version = (int(match.group(1)), int(match.group(2)))
+          if version < (9, 5):
+              wrapper_text, changes = re.subn(
+                  r'gradle-\\d+\\.\\d+(?:\\.\\d+)?-(?:all|bin)\\.zip',
+                  'gradle-9.5.0-all.zip',
+                  wrapper_text,
+                  count=1,
+              )
+              if changes != 1:
+                  raise SystemExit("Could not update Gradle wrapper to 9.5.0")
+              wrapper.write_text(wrapper_text, encoding="utf-8")
+
+          print("AGP pinned to 9.3.2; Gradle wrapper is compatible.")
+          print(settings.read_text(encoding="utf-8"))
+          print(wrapper.read_text(encoding="utf-8"))
           PY
 
       - name: Resolve packages
